@@ -46,6 +46,7 @@
 
 ```powershell
 .\build.bat
+
 Для сборки без ожидания нажатия клавиши:
 
 powershell
@@ -67,7 +68,7 @@ powershell
 6	Шаблоны классов	7	6
 7	Потоковый ввод и вывод	7	7
 Структура проекта
-text
+
 oop-labs/
 ├── src/                  # Код общего приложения
 │   ├── main.cpp          # Главное меню
@@ -96,5 +97,7 @@ oop-labs/
 Автор
 Капленко Анастасия Сергеевна
 Студент ТулГУ, группа 220441
-- GitHub: NastyaKaplenko
-- Email: Nastya1212.kaplenko@mail.ru
+
+GitHub: NastyaKaplenko
+
+Email: Nastya1212.kaplenko@mail.ru
