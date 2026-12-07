@@ -1,4 +1,4 @@
-#ifndef LABS_H
+Ôªø#ifndef LABS_H
 #define LABS_H
 
 #include <iostream>
@@ -17,7 +17,7 @@ using namespace std;
 
 enum month { jan = 1, feb, mar, apr, may, jun, jul, aug, sep, okt, nov, dek };
 
-// ==================== À¿¡¿ 1, 4, 5, 7: DATE ====================
+// ==================== –õ–ê–ë–ê 1, 4, 5, 7: DATE ====================
 class BaseDate {
 public:
     virtual void Print(char smb) = 0;
@@ -50,7 +50,7 @@ public:
     void PrintTime();
 };
 
-// ==================== À¿¡¿ 2 Ë 3: INSECT ====================
+// ==================== –õ–ê–ë–ê 2 –∏ 3: INSECT ====================
 class Insect {
 private:
     char name[50]; int legs; bool wings; char color[30];
@@ -69,7 +69,7 @@ int cmpByLegs(const void* a, const void* b);
 int cmpByWings(const void* a, const void* b);
 int cmpByColor(const void* a, const void* b);
 
-// ==================== À¿¡¿ 3: ARRAYMERGER ====================
+// ==================== –õ–ê–ë–ê 3: ARRAYMERGER ====================
 class ArrayMerger {
 private:
     int* A; int n; int* B; int m; int* result; int total;
@@ -86,7 +86,7 @@ void SortTensorBySliceAverage(double*** tensor, int M, int N, int K);
 double*** CreateTensor(int M, int N, int K);
 void DeleteTensor(double*** tensor, int M, int N);
 
-// ==================== À¿¡¿ 5: FRACTION ====================
+// ==================== –õ–ê–ë–ê 5: FRACTION ====================
 class Fraction {
 private:
     int numerator, denominator;
@@ -100,7 +100,7 @@ public:
     void* operator new(size_t size); void operator delete(void* p);
 };
 
-// ==================== À¿¡¿ 6: ÿ¿¡ÀŒÕ ====================
+// ==================== –õ–ê–ë–ê 6: –®–ê–ë–õ–û–ù ====================
 template <class T>
 class ArrayProcessor {
 private:
@@ -118,13 +118,13 @@ public:
             double diff = (data[i] > target) ? (data[i] - target) : (target - data[i]);
             if (diff > maxDiff) maxDiff = diff;
         }
-        cout << "Õ‡Ë·ÓÎÂÂ ÓÚÎË˜‡˛ÚÒˇ ˝ÎÂÏÂÌÚ˚ Ò ËÌ‰ÂÍÒ‡ÏË:\n";
+        cout << "–ù–∞–∏–±–æ–ª–µ–µ –æ—Ç–ª–∏—á–∞—é—Ç—Å—è —ç–ª–µ–º–µ–Ω—Ç—ã —Å –∏–Ω–¥–µ–∫—Å–∞–º–∏:\n";
         bool first = true;
         for (int i = 0; i < size; i++) {
             double diff = (data[i] > target) ? (data[i] - target) : (target - data[i]);
             if (diff == maxDiff) {
                 if (!first) cout << ", ";
-                cout << i << " (ÁÌ‡˜ÂÌËÂ = " << data[i] << ")";
+                cout << i << " (–∑–Ω–∞—á–µ–Ω–∏–µ = " << data[i] << ")";
                 first = false;
             }
         }
@@ -136,7 +136,7 @@ public:
     }
 };
 
-// ==================== À¿¡¿ 7: STREAMDEMO ====================
+// ==================== –õ–ê–ë–ê 7: STREAMDEMO ====================
 class Manip {
 public:
     int width; int precision; char fill; bool useHex;

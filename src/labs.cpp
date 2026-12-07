@@ -1,4 +1,4 @@
-#include "labs.h"
+ï»¿#include "labs.h"
 
 // ==================== DATE ====================
 DATE::DATE() { dd = 1; mm = jan; yy = 2000; }
@@ -16,10 +16,10 @@ unsigned DATE::Valid(unsigned d, month m, unsigned y) {
 DATE DATE::Sub(DATE what) {
     DATE result(0, jan, 0);
     if (this->yy < what.yy || (this->yy == what.yy && this->mm < what.mm) || (this->yy == what.yy && this->mm == what.mm && this->dd < what.dd)) {
-        cout << "   ÂÍÈÌÀÍÈÅ: Äàòà 1 ìåíüøå Äàòà 3!\n";
-        cout << "   Âû÷èòàåì â îáðàòíîì ïîðÿäêå: Äàòà 3 - Äàòà 1 = ";
+        cout << "   Ð’ÐÐ˜ÐœÐÐÐ˜Ð•: Ð”Ð°Ñ‚Ð° 1 Ð¼ÐµÐ½ÑŒÑˆÐµ Ð”Ð°Ñ‚Ð° 3!\n";
+        cout << "   Ð’Ñ‹Ñ‡Ð¸Ñ‚Ð°ÐµÐ¼ Ð² Ð¾Ð±Ñ€Ð°Ñ‚Ð½Ð¾Ð¼ Ð¿Ð¾Ñ€ÑÐ´ÐºÐµ: Ð”Ð°Ñ‚Ð° 3 - Ð”Ð°Ñ‚Ð° 1 = ";
         result.dd = what.dd - this->dd; result.mm = (month)(what.mm - this->mm); result.yy = what.yy - this->yy;
-        result.Print('-'); cout << " (ýòî ïîëîæèòåëüíàÿ ðàçíîñòü)\n";
+        result.Print('-'); cout << " (ÑÑ‚Ð¾ Ð¿Ð¾Ð»Ð¾Ð¶Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð°Ñ Ñ€Ð°Ð·Ð½Ð¾ÑÑ‚ÑŒ)\n";
     }
     else {
         result.dd = this->dd - what.dd; result.mm = (month)(this->mm - what.mm); result.yy = this->yy - what.yy;
@@ -28,14 +28,14 @@ DATE DATE::Sub(DATE what) {
 }
 bool DATE::operator==(const DATE& other) const { return (dd == other.dd && mm == other.mm && yy == other.yy); }
 std::ostream& operator<<(std::ostream& os, const DATE& d) { os << d.dd << "-" << d.mm << "-" << d.yy; return os; }
-void* DATE::operator new(size_t size) { cout << "Âûäåëÿåì " << size << " áàéò äëÿ DATE\n"; return malloc(size); }
-void DATE::operator delete(void* p) { cout << "Îñâîáîæäàåì ïàìÿòü DATE\n"; free(p); }
+void* DATE::operator new(size_t size) { cout << "Ð’Ñ‹Ð´ÐµÐ»ÑÐµÐ¼ " << size << " Ð±Ð°Ð¹Ñ‚ Ð´Ð»Ñ DATE\n"; return malloc(size); }
+void DATE::operator delete(void* p) { cout << "ÐžÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°ÐµÐ¼ Ð¿Ð°Ð¼ÑÑ‚ÑŒ DATE\n"; free(p); }
 std::istream& operator>>(std::istream& is, DATE& d) {
     int d_num, m_num, y_num;
     while (true) {
         is >> d_num >> m_num >> y_num;
         if (is.fail() || !d.Valid(d_num, (month)m_num, y_num)) {
-            cout << "Îøèáêà! Íåâåðíàÿ äàòà. Ââåäèòå çàíîâî (ÄÄ ÌÌ ÃÃÃÃ): "; is.clear(); is.ignore(10000, '\n');
+            cout << "ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ Ð´Ð°Ñ‚Ð°. Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð·Ð°Ð½Ð¾Ð²Ð¾ (Ð”Ð” ÐœÐœ Ð“Ð“Ð“Ð“): "; is.clear(); is.ignore(10000, '\n');
         }
         else break;
     }
@@ -49,14 +49,14 @@ void DateTime::Print(char smb) { DATE::Print(smb); cout << " " << hours << ":" <
 void DateTime::PrintTime() { cout << hours << ":" << minutes; }
 
 // ==================== INSECT ====================
-Insect::Insect() { strcpy_s(name, "Áåçûìÿííîå"); legs = 0; wings = false; strcpy_s(color, "íåèçâåñòíûé"); }
+Insect::Insect() { strcpy_s(name, "Ð‘ÐµÐ·Ñ‹Ð¼ÑÐ½Ð½Ð¾Ðµ"); legs = 0; wings = false; strcpy_s(color, "Ð½ÐµÐ¸Ð·Ð²ÐµÑÑ‚Ð½Ñ‹Ð¹"); }
 Insect::Insect(const char* n, int l, bool w, const char* c) { strncpy_s(name, n, 49); legs = l; wings = w; strncpy_s(color, c, 29); }
 Insect::Insect(const Insect& other) { strcpy_s(name, other.name); legs = other.legs; wings = other.wings; strcpy_s(color, other.color); }
 Insect::~Insect() {}
 void Insect::Init(const char* n, int l, bool w, const char* c) { strncpy_s(name, n, 49); legs = l; wings = w; strncpy_s(color, c, 29); }
 void Insect::SetName(const char* n) { strncpy_s(name, n, 49); }
 void Insect::SetColor(const char* c) { strncpy_s(color, c, 29); }
-void Insect::Print() const { cout << "Íàñåêîìîå: " << name << " | Êîë-âî íîã: " << legs << " | Êðûëüÿ: " << (wings ? "åñòü" : "íåò") << " | Öâåò: " << color << endl; }
+void Insect::Print() const { cout << "ÐÐ°ÑÐµÐºÐ¾Ð¼Ð¾Ðµ: " << name << " | ÐšÐ¾Ð»-Ð²Ð¾ Ð½Ð¾Ð³: " << legs << " | ÐšÑ€Ñ‹Ð»ÑŒÑ: " << (wings ? "ÐµÑÑ‚ÑŒ" : "Ð½ÐµÑ‚") << " | Ð¦Ð²ÐµÑ‚: " << color << endl; }
 
 int cmpByName(const void* a, const void* b) { return strcmp((*(Insect**)a)->GetName(), (*(Insect**)b)->GetName()); }
 int cmpByLegs(const void* a, const void* b) { return (*(Insect**)a)->GetLegs() - (*(Insect**)b)->GetLegs(); }
@@ -66,8 +66,8 @@ int cmpByColor(const void* a, const void* b) { return strcmp((*(Insect**)a)->Get
 // ==================== ARRAYMERGER ====================
 ArrayMerger::ArrayMerger(int sizeA, int sizeB) { n = sizeA; m = sizeB; total = n + m; A = new int[n]; B = new int[m]; result = new int[total]; }
 ArrayMerger::~ArrayMerger() { delete[] A; delete[] B; delete[] result; }
-void ArrayMerger::InputA() { cout << "Ââåäèòå " << n << " ýëåìåíòîâ ìàññèâà A:\n"; for (int i = 0; i < n; i++) { cout << "A[" << i << "] = "; cin >> A[i]; } }
-void ArrayMerger::InputB() { cout << "Ââåäèòå " << m << " ýëåìåíòîâ ìàññèâà B:\n"; for (int i = 0; i < m; i++) { cout << "B[" << i << "] = "; cin >> B[i]; } }
+void ArrayMerger::InputA() { cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ " << n << " ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¼Ð°ÑÑÐ¸Ð²Ð° A:\n"; for (int i = 0; i < n; i++) { cout << "A[" << i << "] = "; cin >> A[i]; } }
+void ArrayMerger::InputB() { cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ " << m << " ÑÐ»ÐµÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð¼Ð°ÑÑÐ¸Ð²Ð° B:\n"; for (int i = 0; i < m; i++) { cout << "B[" << i << "] = "; cin >> B[i]; } }
 void ArrayMerger::SortAscendingA() { for (int i = 0; i < n - 1; i++) for (int j = 0; j < n - 1 - i; j++) if (A[j] > A[j + 1]) swap(A[j], A[j + 1]); }
 void ArrayMerger::SortAscendingB() { for (int i = 0; i < m - 1; i++) for (int j = 0; j < m - 1 - i; j++) if (B[j] > B[j + 1]) swap(B[j], B[j + 1]); }
 void ArrayMerger::Merge() {
@@ -76,20 +76,20 @@ void ArrayMerger::Merge() {
     while (i >= 0) result[k++] = A[i--];
     while (j >= 0) result[k++] = B[j--];
 }
-void ArrayMerger::PrintA() const { cout << "Ìàññèâ A: "; for (int i = 0; i < n; i++) cout << A[i] << " "; cout << endl; }
-void ArrayMerger::PrintB() const { cout << "Ìàññèâ B: "; for (int i = 0; i < m; i++) cout << B[i] << " "; cout << endl; }
-void ArrayMerger::PrintResult() const { cout << "Ðåçóëüòàò (ïî óáûâàíèþ): "; for (int i = 0; i < total; i++) cout << result[i] << " "; cout << endl; }
+void ArrayMerger::PrintA() const { cout << "ÐœÐ°ÑÑÐ¸Ð² A: "; for (int i = 0; i < n; i++) cout << A[i] << " "; cout << endl; }
+void ArrayMerger::PrintB() const { cout << "ÐœÐ°ÑÑÐ¸Ð² B: "; for (int i = 0; i < m; i++) cout << B[i] << " "; cout << endl; }
+void ArrayMerger::PrintResult() const { cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚ (Ð¿Ð¾ ÑƒÐ±Ñ‹Ð²Ð°Ð½Ð¸ÑŽ): "; for (int i = 0; i < total; i++) cout << result[i] << " "; cout << endl; }
 
-// ==================== ÒÅÍÇÎÐÛ (ËÀÁÀ 3) ====================
+// ==================== Ð¢Ð•ÐÐ—ÐžÐ Ð« (Ð›ÐÐ‘Ð 3) ====================
 double AverageOfSlice(double*** tensor, int M, int N, int t) { double sum = 0.0; for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) sum += tensor[i][j][t]; return sum / (M * N); }
 void PrintTensor(double*** tensor, int M, int N, int K, const char* title) {
     cout << "=== " << title << " ===" << endl;
     for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) { cout << "[" << i << "][" << j << "]: "; for (int t = 0; t < K; t++) cout << tensor[i][j][t] << " "; cout << endl; }
-    cout << "Ñðåäíèå ïî ñëîÿì: "; for (int t = 0; t < K; t++) cout << "t=" << t << ": " << AverageOfSlice(tensor, M, N, t) << "  "; cout << endl << endl;
+    cout << "Ð¡Ñ€ÐµÐ´Ð½Ð¸Ðµ Ð¿Ð¾ ÑÐ»Ð¾ÑÐ¼: "; for (int t = 0; t < K; t++) cout << "t=" << t << ": " << AverageOfSlice(tensor, M, N, t) << "  "; cout << endl << endl;
 }
 void InputTensor(double*** tensor, int M, int N, int K, const char* name) {
-    cout << "Ââåäèòå òåíçîð " << name << " (" << M << "x" << N << "x" << K << "):" << endl;
-    for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) { cout << "Ñòðîêà [" << i << "][" << j << "]: "; for (int t = 0; t < K; t++) cin >> tensor[i][j][t]; }
+    cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚ÐµÐ½Ð·Ð¾Ñ€ " << name << " (" << M << "x" << N << "x" << K << "):" << endl;
+    for (int i = 0; i < M; i++) for (int j = 0; j < N; j++) { cout << "Ð¡Ñ‚Ñ€Ð¾ÐºÐ° [" << i << "][" << j << "]: "; for (int t = 0; t < K; t++) cin >> tensor[i][j][t]; }
 }
 void SortTensorBySliceAverage(double*** tensor, int M, int N, int K) {
     for (int a = 0; a < K - 1; a++) for (int b = 0; b < K - 1 - a; b++) {
@@ -115,8 +115,8 @@ Fraction& Fraction::operator--() { numerator -= denominator; reduce(); return *t
 Fraction Fraction::operator++(int) { Fraction t = *this; numerator += denominator; reduce(); return t; }
 Fraction Fraction::operator--(int) { Fraction t = *this; numerator -= denominator; reduce(); return t; }
 std::ostream& operator<<(std::ostream& os, const Fraction& f) { os << f.numerator << "/" << f.denominator; return os; }
-void* Fraction::operator new(size_t size) { cout << "[new] Âûäåëÿåì " << size << " áàéò äëÿ Fraction\n"; return malloc(size); }
-void Fraction::operator delete(void* p) { cout << "[delete] Îñâîáîæäàåì ïàìÿòü Fraction\n"; free(p); }
+void* Fraction::operator new(size_t size) { cout << "[new] Ð’Ñ‹Ð´ÐµÐ»ÑÐµÐ¼ " << size << " Ð±Ð°Ð¹Ñ‚ Ð´Ð»Ñ Fraction\n"; return malloc(size); }
+void Fraction::operator delete(void* p) { cout << "[delete] ÐžÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°ÐµÐ¼ Ð¿Ð°Ð¼ÑÑ‚ÑŒ Fraction\n"; free(p); }
 
 // ==================== STREAMDEMO ====================
 std::ostream& operator<<(std::ostream& os, const Manip& m) {
@@ -128,7 +128,7 @@ std::istream& operator>>(std::istream& is, StreamDemo& obj) {
     float tf1, tf2; int ti; char tc1, tc2;
     while (true) {
         is >> tf1 >> ti >> tc1 >> tf2 >> tc2;
-        if (is.fail()) { cout << "Îøèáêà ââîäà! Ââåäèòå äàííûå çàíîâî (f1, i, c1, f2, c2): "; is.clear(); is.ignore(10000, '\n'); }
+        if (is.fail()) { cout << "ÐžÑˆÐ¸Ð±ÐºÐ° Ð²Ð²Ð¾Ð´Ð°! Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð·Ð°Ð½Ð¾Ð²Ð¾ (f1, i, c1, f2, c2): "; is.clear(); is.ignore(10000, '\n'); }
         else { obj.setFields(tf1, tf2, ti, tc1, tc2); break; }
     }
     return is;
