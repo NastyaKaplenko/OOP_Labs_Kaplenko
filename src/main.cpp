@@ -55,6 +55,7 @@ void runLab2() {
 
     for (int i = 0; i < N; i++) { cout << i + 1 << ") "; insects[i]->Print(); }
     cout << "\n=== Массив указателей на летающих насекомых ===\n";
+
     int flyCount = 0; for (int i = 0; i < N; i++) if (insects[i]->HasWings()) flyCount++;
     Insect** flying = (Insect**)calloc(flyCount, sizeof(Insect*));
     int k = 0; for (int i = 0; i < N; i++) if (insects[i]->HasWings()) flying[k++] = insects[i];
@@ -126,7 +127,6 @@ void runLab3() {
 void runLab4() {
     cout << "=== Вариант 7 (класс DATE) ===\n\n";
 
-    // Абстрактный класс BaseDate
     cout << "0. Абстрактный класс BaseDate:\n";
     BaseDate* basePtr;
     DATE dateA(14, may, 2026);
@@ -137,14 +137,12 @@ void runLab4() {
     basePtr = &dtA;
     cout << "basePtr указывает на DateTime: "; basePtr->Print(' '); cout << "\n\n";
 
-    // Конструктор копирования
     cout << "0.1. Конструктор копирования:\n";
     DATE original(14, may, 2026);
     DATE copy(original);
     cout << "Оригинал: "; original.Print('-'); cout << "\n";
     cout << "Копия:    "; copy.Print('-'); cout << "\n\n";
 
-    // Ввод дат
     cout << "Введите три даты в формате: ДД ММ ГГГГ\n\n";
     DATE date1, date2, date3;
     cout << "Дата 1: "; cin >> date1;
@@ -154,26 +152,22 @@ void runLab4() {
     cout << "\nВведенные даты:\n";
     cout << "   Дата 1: " << date1 << "\n   Дата 2: " << date2 << "\n   Дата 3: " << date3 << "\n\n";
 
-    // Print
     cout << "1. Метод Print (№3) - вывод с разными разделителями:\n";
     cout << "   Дата 1 с разделителем '-': "; date1.Print('-'); cout << "\n";
     cout << "   Дата 2 с разделителем '/': "; date2.Print('/'); cout << "\n";
     cout << "   Дата 3 с разделителем '.': "; date3.Print('.'); cout << "\n\n";
 
-    // Sub
     cout << "2. Метод Sub (№8) - вычитание дат:\n";
     cout << "   Дата 1: " << date1 << "\n   Дата 3: " << date3 << "\n";
     DATE diff = date1.Sub(date3);
     cout << "   Результат (Дата 1 - Дата 3): " << diff << "\n\n";
 
-    // Valid
     cout << "3. Метод Valid (№10) - проверка дат:\n";
     cout << "   Проверка введенной даты 1: " << (date1.Valid(1, jan, 1) ? "Валидна" : "Невалидна") << "\n"; // заглушка
     cout << "   Проверка неправильной даты (32.01.2000): " << (date1.Valid(32, jan, 2000) ? "Валидна" : "Невалидна") << "\n";
     cout << "   Проверка 29.02.2023: " << (date1.Valid(29, feb, 2023) ? "Валидна" : "Невалидна") << "\n";
     cout << "   Проверка 29.02.2024: " << (date1.Valid(29, feb, 2024) ? "Валидна" : "Невалидна") << "\n\n";
 
-    // Виртуальные функции
     cout << "========================================\n";
     cout << "4. Демонстрация виртуальных функций\n";
     cout << "========================================\n\n";
@@ -195,7 +189,6 @@ void runLab4() {
     cout << "   ref -> DATE:      "; ref1.Print('-'); cout << "\n";
     cout << "   ref -> DateTime:  "; ref2.Print('-'); cout << "\n\n";
 
-    // dynamic_cast
     cout << "5. Проверка dynamic_cast\n";
     BaseDate* dates[3];
     dates[0] = new DATE(14, may, 2026);
