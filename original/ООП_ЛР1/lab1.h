@@ -1,4 +1,4 @@
-#ifndef LAB1_H
+п»ї#ifndef LAB1_H
 #define LAB1_H
 
 #include <iostream>
@@ -14,7 +14,7 @@ private:
 public:
     DATE();
     DATE(unsigned d, month m, unsigned y);
-    DATE(const DATE& other); // Конструктор копирования
+    DATE(const DATE& other); // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
 
     void Print(char smb);
     unsigned Valid(unsigned d, month m, unsigned y);

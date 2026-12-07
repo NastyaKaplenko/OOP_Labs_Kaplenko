@@ -1,32 +1,32 @@
-#include "lab1.h"
+п»ї#include "lab1.h"
 
-// Конструктор без параметров
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ Р±РµР· РїР°СЂР°РјРµС‚СЂРѕРІ
 DATE::DATE() {
     dd = 1;
     mm = jan;
     yy = 2000;
 }
 
-// Конструктор с параметрами
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
 DATE::DATE(unsigned d, month m, unsigned y) {
     dd = d;
     mm = m;
     yy = y;
 }
 
-// Конструктор копирования
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
 DATE::DATE(const DATE& other) {
     this->dd = other.dd;
     this->mm = other.mm;
     this->yy = other.yy;
 }
 
-// Метод Print 
+// РњРµС‚РѕРґ Print 
 void DATE::Print(char smb) {
     std::cout << dd << smb << mm << smb << yy;
 }
 
-// Метод Valid с проверкой на 29 февраля
+// РњРµС‚РѕРґ Valid СЃ РїСЂРѕРІРµСЂРєРѕР№ РЅР° 29 С„РµРІСЂР°Р»СЏ
 unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     if (m < jan || m > dek) return 0;
     if (d < 1 || d > 31) return 0;
@@ -44,7 +44,7 @@ unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     return 1;
 }
 
-// Метод Sub (с проверкой)
+// РњРµС‚РѕРґ Sub (СЃ РїСЂРѕРІРµСЂРєРѕР№)
 DATE DATE::Sub(DATE what) {
     DATE result(0, jan, 0);
 
@@ -52,15 +52,15 @@ DATE DATE::Sub(DATE what) {
         (this->yy == what.yy && this->mm < what.mm) ||
         (this->yy == what.yy && this->mm == what.mm && this->dd < what.dd)) {
 
-        std::cout << "   ВНИМАНИЕ: Дата 1 меньше Дата 3!\n";
-        std::cout << "   Вычитаем в обратном порядке: Дата 3 - Дата 1 = ";
+        std::cout << "   Р’РќРРњРђРќРР•: Р”Р°С‚Р° 1 РјРµРЅСЊС€Рµ Р”Р°С‚Р° 3!\n";
+        std::cout << "   Р’С‹С‡РёС‚Р°РµРј РІ РѕР±СЂР°С‚РЅРѕРј РїРѕСЂСЏРґРєРµ: Р”Р°С‚Р° 3 - Р”Р°С‚Р° 1 = ";
 
         result.dd = what.dd - this->dd;
         result.mm = (month)(what.mm - this->mm);
         result.yy = what.yy - this->yy;
 
         result.Print('-');
-        std::cout << " (это положительная разность)\n";
+        std::cout << " (СЌС‚Рѕ РїРѕР»РѕР¶РёС‚РµР»СЊРЅР°СЏ СЂР°Р·РЅРѕСЃС‚СЊ)\n";
     }
     else {
         result.dd = this->dd - what.dd;

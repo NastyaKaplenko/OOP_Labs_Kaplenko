@@ -1,4 +1,4 @@
-#ifndef FRACTION_H
+п»ї#ifndef FRACTION_H
 #define FRACTION_H
 
 #include <iostream>
@@ -8,10 +8,10 @@
 
 class Fraction {
 private:
-    int numerator;     // числитель
-    int denominator;   // знаменатель
+    int numerator;     // С‡РёСЃР»РёС‚РµР»СЊ
+    int denominator;   // Р·РЅР°РјРµРЅР°С‚РµР»СЊ
 
-    void reduce();     // сокращение дроби 
+    void reduce();     // СЃРѕРєСЂР°С‰РµРЅРёРµ РґСЂРѕР±Рё 
 
 public:
     Fraction();
@@ -22,14 +22,14 @@ public:
     Fraction operator*(const Fraction& other) const;
     Fraction operator/(const Fraction& other) const;
 
-    Fraction& operator++();      // ++f префиксный
+    Fraction& operator++();      // ++f РїСЂРµС„РёРєСЃРЅС‹Р№
     Fraction& operator--();      // --f
-    Fraction operator++(int);    // f++ постфиксный
+    Fraction operator++(int);    // f++ РїРѕСЃС‚С„РёРєСЃРЅС‹Р№
     Fraction operator--(int);    // f--
 
     friend std::ostream& operator<<(std::ostream& os, const Fraction& f);
 
-    // Перегрузка new и delete
+    // РџРµСЂРµРіСЂСѓР·РєР° new Рё delete
     void* operator new(size_t size);
     void operator delete(void* p);
 };

@@ -1,45 +1,45 @@
-#include "lab5.h"
+п»ї#include "lab5.h"
 #include "fraction.h"
 #include <iostream>
 #include <clocale>
 
-// ===== Функция для работы с датами =====
+// ===== Р¤СѓРЅРєС†РёСЏ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РґР°С‚Р°РјРё =====
 void workWithDate() {
-    std::cout << "\n--- Работа с датами ---\n\n";
+    std::cout << "\n--- Р Р°Р±РѕС‚Р° СЃ РґР°С‚Р°РјРё ---\n\n";
 
     int d1, m1, y1, d2, m2, y2, d3, m3, y3;
 
-    std::cout << "Введите три даты в формате: ДД ММ ГГГГ\n";
-    std::cout << "(месяц: 1-январь, 2-февраль, ..., 12-декабрь)\n\n";
+    std::cout << "Р’РІРµРґРёС‚Рµ С‚СЂРё РґР°С‚С‹ РІ С„РѕСЂРјР°С‚Рµ: Р”Р” РњРњ Р“Р“Р“Р“\n";
+    std::cout << "(РјРµСЃСЏС†: 1-СЏРЅРІР°СЂСЊ, 2-С„РµРІСЂР°Р»СЊ, ..., 12-РґРµРєР°Р±СЂСЊ)\n\n";
 
-    // Ввод даты 1
-    std::cout << "Дата 1: ";
+    // Р’РІРѕРґ РґР°С‚С‹ 1
+    std::cout << "Р”Р°С‚Р° 1: ";
     std::cin >> d1 >> m1 >> y1;
     DATE temp1(d1, (month)m1, y1);
     while (!temp1.Valid(d1, (month)m1, y1)) {
-        std::cout << "Ошибка! Повторите: ";
+        std::cout << "РћС€РёР±РєР°! РџРѕРІС‚РѕСЂРёС‚Рµ: ";
         std::cin >> d1 >> m1 >> y1;
         DATE t(d1, (month)m1, y1);
         temp1 = t;
     }
 
-    // Ввод даты 2
-    std::cout << "Дата 2: ";
+    // Р’РІРѕРґ РґР°С‚С‹ 2
+    std::cout << "Р”Р°С‚Р° 2: ";
     std::cin >> d2 >> m2 >> y2;
     DATE temp2(d2, (month)m2, y2);
     while (!temp2.Valid(d2, (month)m2, y2)) {
-        std::cout << "Ошибка! Повторите: ";
+        std::cout << "РћС€РёР±РєР°! РџРѕРІС‚РѕСЂРёС‚Рµ: ";
         std::cin >> d2 >> m2 >> y2;
         DATE t(d2, (month)m2, y2);
         temp2 = t;
     }
 
-    // Ввод даты 3
-    std::cout << "Дата 3: ";
+    // Р’РІРѕРґ РґР°С‚С‹ 3
+    std::cout << "Р”Р°С‚Р° 3: ";
     std::cin >> d3 >> m3 >> y3;
     DATE temp3(d3, (month)m3, y3);
     while (!temp3.Valid(d3, (month)m3, y3)) {
-        std::cout << "Ошибка! Повторите: ";
+        std::cout << "РћС€РёР±РєР°! РџРѕРІС‚РѕСЂРёС‚Рµ: ";
         std::cin >> d3 >> m3 >> y3;
         DATE t(d3, (month)m3, y3);
         temp3 = t;
@@ -52,50 +52,50 @@ void workWithDate() {
     DATE date3(d3, (month)m3, y3);
     DATE date4;
 
-    std::cout << "Введённые даты:\n";
-    std::cout << "Дата 1: "; date1.Print('-'); std::cout << std::endl;
-    std::cout << "Дата 2: "; date2.Print('-'); std::cout << std::endl;
-    std::cout << "Дата 3: "; date3.Print('-'); std::cout << std::endl;
-    std::cout << "Дата 4 (по умолчанию): "; date4.Print('-'); std::cout << std::endl;
+    std::cout << "Р’РІРµРґС‘РЅРЅС‹Рµ РґР°С‚С‹:\n";
+    std::cout << "Р”Р°С‚Р° 1: "; date1.Print('-'); std::cout << std::endl;
+    std::cout << "Р”Р°С‚Р° 2: "; date2.Print('-'); std::cout << std::endl;
+    std::cout << "Р”Р°С‚Р° 3: "; date3.Print('-'); std::cout << std::endl;
+    std::cout << "Р”Р°С‚Р° 4 (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ): "; date4.Print('-'); std::cout << std::endl;
 
-    std::cout << "\n1. Перегрузка функции Print:\n";
+    std::cout << "\n1. РџРµСЂРµРіСЂСѓР·РєР° С„СѓРЅРєС†РёРё Print:\n";
     std::cout << "Print('-')     -> "; date1.Print('-'); std::cout << std::endl;
     std::cout << "Print('/')     -> "; date1.Print('/'); std::cout << std::endl;
     std::cout << "Print()        -> "; date1.Print();    std::cout << std::endl;
-    std::cout << "Print(\" и \")   -> "; date1.Print(" и "); std::cout << std::endl;
+    std::cout << "Print(\" Рё \")   -> "; date1.Print(" Рё "); std::cout << std::endl;
 
-    std::cout << "\n2. Перегрузка оператора ==:\n";
-    std::cout << "date1 == date2: " << (date1 == date2 ? "равны" : "не равны") << std::endl;
-    std::cout << "date1 == date3: " << (date1 == date3 ? "равны" : "не равны") << std::endl;
+    std::cout << "\n2. РџРµСЂРµРіСЂСѓР·РєР° РѕРїРµСЂР°С‚РѕСЂР° ==:\n";
+    std::cout << "date1 == date2: " << (date1 == date2 ? "СЂР°РІРЅС‹" : "РЅРµ СЂР°РІРЅС‹") << std::endl;
+    std::cout << "date1 == date3: " << (date1 == date3 ? "СЂР°РІРЅС‹" : "РЅРµ СЂР°РІРЅС‹") << std::endl;
 
-    std::cout << "\n3. Перегрузка оператора <<:\n";
+    std::cout << "\n3. РџРµСЂРµРіСЂСѓР·РєР° РѕРїРµСЂР°С‚РѕСЂР° <<:\n";
     std::cout << "date1: " << date1 << std::endl;
     std::cout << "date2: " << date2 << std::endl;
     std::cout << "date4: " << date4 << std::endl;
 
-    std::cout << "\n4. Метод Valid:\n";
-    std::cout << "Проверка 32.01.2000: " << (date1.Valid(32, jan, 2000) ? "валидна" : "невалидна") << std::endl;
-    std::cout << "Проверка 29.02.2023: " << (date1.Valid(29, feb, 2023) ? "валидна" : "невалидна") << std::endl;
-    std::cout << "Проверка 29.02.2024: " << (date1.Valid(29, feb, 2024) ? "валидна" : "невалидна") << std::endl;
+    std::cout << "\n4. РњРµС‚РѕРґ Valid:\n";
+    std::cout << "РџСЂРѕРІРµСЂРєР° 32.01.2000: " << (date1.Valid(32, jan, 2000) ? "РІР°Р»РёРґРЅР°" : "РЅРµРІР°Р»РёРґРЅР°") << std::endl;
+    std::cout << "РџСЂРѕРІРµСЂРєР° 29.02.2023: " << (date1.Valid(29, feb, 2023) ? "РІР°Р»РёРґРЅР°" : "РЅРµРІР°Р»РёРґРЅР°") << std::endl;
+    std::cout << "РџСЂРѕРІРµСЂРєР° 29.02.2024: " << (date1.Valid(29, feb, 2024) ? "РІР°Р»РёРґРЅР°" : "РЅРµРІР°Р»РёРґРЅР°") << std::endl;
 
-    std::cout << "\n5. Перегрузка new и delete:\n";
+    std::cout << "\n5. РџРµСЂРµРіСЂСѓР·РєР° new Рё delete:\n";
     DATE* p = new DATE(14, may, 2026);
-    std::cout << "Создан объект: "; p->Print('-'); std::cout << std::endl;
+    std::cout << "РЎРѕР·РґР°РЅ РѕР±СЉРµРєС‚: "; p->Print('-'); std::cout << std::endl;
     delete p;
-    std::cout << "Объект удалён\n";
+    std::cout << "РћР±СЉРµРєС‚ СѓРґР°Р»С‘РЅ\n";
 }
 
-// ===== Функция для работы с дробями =====
+// ===== Р¤СѓРЅРєС†РёСЏ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РґСЂРѕР±СЏРјРё =====
 void workWithFraction() {
-    std::cout << "\n--- Работа с дробями ---\n\n";
+    std::cout << "\n--- Р Р°Р±РѕС‚Р° СЃ РґСЂРѕР±СЏРјРё ---\n\n";
 
     int n1, d1, n2, d2;
 
-    std::cout << "Введите первую дробь (числитель и знаменатель через пробел): ";
+    std::cout << "Р’РІРµРґРёС‚Рµ РїРµСЂРІСѓСЋ РґСЂРѕР±СЊ (С‡РёСЃР»РёС‚РµР»СЊ Рё Р·РЅР°РјРµРЅР°С‚РµР»СЊ С‡РµСЂРµР· РїСЂРѕР±РµР»): ";
     std::cin >> n1 >> d1;
     Fraction a(n1, d1);
 
-    std::cout << "Введите вторую дробь (числитель и знаменатель через пробел): ";
+    std::cout << "Р’РІРµРґРёС‚Рµ РІС‚РѕСЂСѓСЋ РґСЂРѕР±СЊ (С‡РёСЃР»РёС‚РµР»СЊ Рё Р·РЅР°РјРµРЅР°С‚РµР»СЊ С‡РµСЂРµР· РїСЂРѕР±РµР»): ";
     std::cin >> n2 >> d2;
     Fraction b(n2, d2);
 
@@ -110,38 +110,38 @@ void workWithFraction() {
     std::cout << "a * b = " << (a * b) << std::endl;
     std::cout << "a / b = " << (a / b) << std::endl;
 
-    std::cout << "\nИнкремент/декремент:\n";
+    std::cout << "\nРРЅРєСЂРµРјРµРЅС‚/РґРµРєСЂРµРјРµРЅС‚:\n";
     Fraction c = a;
     std::cout << "c = a = " << c << std::endl;
     std::cout << "++c = " << (++c) << std::endl;
     std::cout << "--c = " << (--c) << std::endl;
 
-    std::cout << "\nПостфиксные:\n";
+    std::cout << "\nРџРѕСЃС‚С„РёРєСЃРЅС‹Рµ:\n";
     Fraction d = a;
     std::cout << "d = a = " << d << std::endl;
-    std::cout << "d++ = " << (d++) << " (старое значение)" << std::endl;
-    std::cout << "d = " << d << " (после d++)" << std::endl;
-    std::cout << "d-- = " << (d--) << " (старое значение)" << std::endl;
-    std::cout << "d = " << d << " (после d--)" << std::endl;
+    std::cout << "d++ = " << (d++) << " (СЃС‚Р°СЂРѕРµ Р·РЅР°С‡РµРЅРёРµ)" << std::endl;
+    std::cout << "d = " << d << " (РїРѕСЃР»Рµ d++)" << std::endl;
+    std::cout << "d-- = " << (d--) << " (СЃС‚Р°СЂРѕРµ Р·РЅР°С‡РµРЅРёРµ)" << std::endl;
+    std::cout << "d = " << d << " (РїРѕСЃР»Рµ d--)" << std::endl;
 
-    std::cout << "\nПерегрузка new/delete:\n";
+    std::cout << "\nРџРµСЂРµРіСЂСѓР·РєР° new/delete:\n";
     Fraction* p = new Fraction(7, 8);
     std::cout << "*p = " << *p << std::endl;
     delete p;
 }
 
-// ===== Главная функция =====
+// ===== Р“Р»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ =====
 int main() {
     setlocale(LC_ALL, "Russian");
 
     int choice;
 
     do {
-        std::cout << "\n=== Лабораторная работа 5 ===\n";
-        std::cout << "1 - Работа с датами (DATE)\n";
-        std::cout << "2 - Работа с дробями (Fraction)\n";
-        std::cout << "0 - Выход\n";
-        std::cout << "Выберите: ";
+        std::cout << "\n=== Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 5 ===\n";
+        std::cout << "1 - Р Р°Р±РѕС‚Р° СЃ РґР°С‚Р°РјРё (DATE)\n";
+        std::cout << "2 - Р Р°Р±РѕС‚Р° СЃ РґСЂРѕР±СЏРјРё (Fraction)\n";
+        std::cout << "0 - Р’С‹С…РѕРґ\n";
+        std::cout << "Р’С‹Р±РµСЂРёС‚Рµ: ";
         std::cin >> choice;
 
         switch (choice) {
@@ -152,10 +152,10 @@ int main() {
             workWithFraction();
             break;
         case 0:
-            std::cout << "Выход...\n";
+            std::cout << "Р’С‹С…РѕРґ...\n";
             break;
         default:
-            std::cout << "Неверный выбор!\n";
+            std::cout << "РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ!\n";
         }
 
     } while (choice != 0);

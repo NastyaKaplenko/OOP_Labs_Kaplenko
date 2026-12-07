@@ -1,14 +1,14 @@
-#include "lab4.h"
+ï»¿#include "lab4.h"
 #include <iostream>
 #include <clocale>
 
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    std::cout << "=== Âàðèàíò 7 (êëàññ DATE) ===\n\n";
+    std::cout << "=== Ð’Ð°Ñ€Ð¸Ð°Ð½Ñ‚ 7 (ÐºÐ»Ð°ÑÑ DATE) ===\n\n";
 
-    // Àáñòðàêòíûéû êëàññ BaseDate
-    std::cout << "0. Àáñòðàêòíûé êëàññ BaseDate:\n";
+    // ÐÐ±ÑÑ‚Ñ€Ð°ÐºÑ‚Ð½Ñ‹Ð¹Ñ‹ ÐºÐ»Ð°ÑÑ BaseDate
+    std::cout << "0. ÐÐ±ÑÑ‚Ñ€Ð°ÐºÑ‚Ð½Ñ‹Ð¹ ÐºÐ»Ð°ÑÑ BaseDate:\n";
 
     BaseDate* basePtr;
     //BaseDate b;
@@ -17,61 +17,61 @@ int main() {
     DateTime dtA(14, may, 2026, 15, 30);
 
     basePtr = &dateA;
-    std::cout << "basePtr óêàçûâàåò íà DATE:     ";
+    std::cout << "basePtr ÑƒÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð½Ð° DATE:     ";
     basePtr->Print('-');
     std::cout << std::endl;
 
     basePtr = &dtA;
-    std::cout << "basePtr óêàçûâàåò íà DateTime: ";
+    std::cout << "basePtr ÑƒÐºÐ°Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð½Ð° DateTime: ";
     basePtr->Print(' ');
     std::cout << std::endl;
 
-    // Êîíñòðóêòîð êîïèðîâàíèÿ
-    std::cout << "\n0.1. Êîíñòðóêòîð êîïèðîâàíèÿ:\n";
+    // ÐšÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ
+    std::cout << "\n0.1. ÐšÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ:\n";
     DATE original(14, may, 2026);
     DATE copy(original);
 
-    std::cout << "Îðèãèíàë: ";
+    std::cout << "ÐžÑ€Ð¸Ð³Ð¸Ð½Ð°Ð»: ";
     original.Print('-');
     std::cout << std::endl;
 
-    std::cout << "Êîïèÿ:    ";
+    std::cout << "ÐšÐ¾Ð¿Ð¸Ñ:    ";
     copy.Print('-');
     std::cout << std::endl;
 
     std::cout << "\n";
 
-    // Ââîä äàò
-    std::cout << "Ââåäèòå òðè äàòû â ôîðìàòå: ÄÄ ÌÌ ÃÃÃÃ\n";
-    std::cout << "(ìåñÿö: 1-ÿíâàðü, 2-ôåâðàëü, ..., 12-äåêàáðü)\n\n";
+    // Ð’Ð²Ð¾Ð´ Ð´Ð°Ñ‚
+    std::cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚Ñ€Ð¸ Ð´Ð°Ñ‚Ñ‹ Ð² Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚Ðµ: Ð”Ð” ÐœÐœ Ð“Ð“Ð“Ð“\n";
+    std::cout << "(Ð¼ÐµÑÑÑ†: 1-ÑÐ½Ð²Ð°Ñ€ÑŒ, 2-Ñ„ÐµÐ²Ñ€Ð°Ð»ÑŒ, ..., 12-Ð´ÐµÐºÐ°Ð±Ñ€ÑŒ)\n\n";
 
     int d1, m1, y1, d2, m2, y2, d3, m3, y3;
 
-    std::cout << "Äàòà 1: ";
+    std::cout << "Ð”Ð°Ñ‚Ð° 1: ";
     std::cin >> d1 >> m1 >> y1;
     DATE temp1(d1, (month)m1, y1);
     while (!temp1.Valid(d1, (month)m1, y1)) {
-        std::cout << "   Îøèáêà! Íåâåðíàÿ äàòà. Ïîâòîðèòå (äåíü ìåñÿö ãîä): ";
+        std::cout << "   ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ Ð´Ð°Ñ‚Ð°. ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚Ðµ (Ð´ÐµÐ½ÑŒ Ð¼ÐµÑÑÑ† Ð³Ð¾Ð´): ";
         std::cin >> d1 >> m1 >> y1;
         DATE temp1_new(d1, (month)m1, y1);
         temp1 = temp1_new;
     }
 
-    std::cout << "Äàòà 2: ";
+    std::cout << "Ð”Ð°Ñ‚Ð° 2: ";
     std::cin >> d2 >> m2 >> y2;
     DATE temp2(d2, (month)m2, y2);
     while (!temp2.Valid(d2, (month)m2, y2)) {
-        std::cout << "   Îøèáêà! Íåâåðíàÿ äàòà. Ïîâòîðèòå (äåíü ìåñÿö ãîä): ";
+        std::cout << "   ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ Ð´Ð°Ñ‚Ð°. ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚Ðµ (Ð´ÐµÐ½ÑŒ Ð¼ÐµÑÑÑ† Ð³Ð¾Ð´): ";
         std::cin >> d2 >> m2 >> y2;
         DATE temp2_new(d2, (month)m2, y2);
         temp2 = temp2_new;
     }
 
-    std::cout << "Äàòà 3: ";
+    std::cout << "Ð”Ð°Ñ‚Ð° 3: ";
     std::cin >> d3 >> m3 >> y3;
     DATE temp3(d3, (month)m3, y3);
     while (!temp3.Valid(d3, (month)m3, y3)) {
-        std::cout << "   Îøèáêà! Íåâåðíàÿ äàòà. Ïîâòîðèòå (äåíü ìåñÿö ãîä): ";
+        std::cout << "   ÐžÑˆÐ¸Ð±ÐºÐ°! ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ Ð´Ð°Ñ‚Ð°. ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚Ðµ (Ð´ÐµÐ½ÑŒ Ð¼ÐµÑÑÑ† Ð³Ð¾Ð´): ";
         std::cin >> d3 >> m3 >> y3;
         DATE temp3_new(d3, (month)m3, y3);
         temp3 = temp3_new;
@@ -79,50 +79,50 @@ int main() {
 
     std::cout << "\n";
 
-    // Ñîçäàíèå îáúåêòîâ
+    // Ð¡Ð¾Ð·Ð´Ð°Ð½Ð¸Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð¾Ð²
     DATE date1(d1, (month)m1, y1);
     DATE date2(d2, (month)m2, y2);
     DATE date3(d3, (month)m3, y3);
 
-    // Âûâîä äàò
-    std::cout << "Ââåäåííûå äàòû:\n";
-    std::cout << "   Äàòà 1: ";
+    // Ð’Ñ‹Ð²Ð¾Ð´ Ð´Ð°Ñ‚
+    std::cout << "Ð’Ð²ÐµÐ´ÐµÐ½Ð½Ñ‹Ðµ Ð´Ð°Ñ‚Ñ‹:\n";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 1: ";
     date1.Print('-');
     std::cout << std::endl;
 
-    std::cout << "   Äàòà 2: ";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 2: ";
     date2.Print('-');
     std::cout << std::endl;
 
-    std::cout << "   Äàòà 3: ";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 3: ";
     date3.Print('-');
     std::cout << std::endl;
 
     std::cout << "\n";
 
-    // Ìåòîä Print (âèðòóàëüíûé)
-    std::cout << "1. Ìåòîä Print (¹3) - âûâîä ñ ðàçíûìè ðàçäåëèòåëÿìè:\n";
-    std::cout << "   Äàòà 1 ñ ðàçäåëèòåëåì '-': ";
+    // ÐœÐµÑ‚Ð¾Ð´ Print (Ð²Ð¸Ñ€Ñ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹)
+    std::cout << "1. ÐœÐµÑ‚Ð¾Ð´ Print (â„–3) - Ð²Ñ‹Ð²Ð¾Ð´ Ñ Ñ€Ð°Ð·Ð½Ñ‹Ð¼Ð¸ Ñ€Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÑÐ¼Ð¸:\n";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 1 Ñ Ñ€Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÐµÐ¼ '-': ";
     date1.Print('-');
     std::cout << std::endl;
 
-    std::cout << "   Äàòà 2 ñ ðàçäåëèòåëåì '/': ";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 2 Ñ Ñ€Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÐµÐ¼ '/': ";
     date2.Print('/');
     std::cout << std::endl;
 
-    std::cout << "   Äàòà 3 ñ ðàçäåëèòåëåì '.': ";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 3 Ñ Ñ€Ð°Ð·Ð´ÐµÐ»Ð¸Ñ‚ÐµÐ»ÐµÐ¼ '.': ";
     date3.Print('.');
     std::cout << std::endl;
 
     std::cout << "\n";
 
-    // Ìåòîä Sub (âèðòóàëüíûé)
-    std::cout << "2. Ìåòîä Sub (¹8) - âû÷èòàíèå äàò:\n";
-    std::cout << "   Äàòà 1: ";
+    // ÐœÐµÑ‚Ð¾Ð´ Sub (Ð²Ð¸Ñ€Ñ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹)
+    std::cout << "2. ÐœÐµÑ‚Ð¾Ð´ Sub (â„–8) - Ð²Ñ‹Ñ‡Ð¸Ñ‚Ð°Ð½Ð¸Ðµ Ð´Ð°Ñ‚:\n";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 1: ";
     date1.Print('-');
     std::cout << std::endl;
 
-    std::cout << "   Äàòà 3: ";
+    std::cout << "   Ð”Ð°Ñ‚Ð° 3: ";
     date3.Print('-');
     std::cout << std::endl;
 
@@ -131,28 +131,28 @@ int main() {
 
     std::cout << "\n";
 
-    // Ìåòîä Valid (âèðòóàëüíûé)
-    std::cout << "3. Ìåòîä Valid (¹10) - ïðîâåðêà äàò:\n";
-    std::cout << "   Ïðîâåðêà ââåäåííîé äàòû 1: " << (date1.Valid(d1, (month)m1, y1) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
-    std::cout << "   Ïðîâåðêà ââåäåííîé äàòû 2: " << (date2.Valid(d2, (month)m2, y2) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
-    std::cout << "   Ïðîâåðêà ââåäåííîé äàòû 3: " << (date3.Valid(d3, (month)m3, y3) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
-    std::cout << "   Ïðîâåðêà íåïðàâèëüíîé äàòû (32.01.2000): " << (date1.Valid(32, jan, 2000) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
-    std::cout << "   Ïðîâåðêà 29.02.2023 (íåâèñîêîñíûé): " << (date1.Valid(29, feb, 2023) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
-    std::cout << "   Ïðîâåðêà 29.02.2024 (âèñîêîñíûé): " << (date1.Valid(29, feb, 2024) ? "Âàëèäíà" : "Íåâàëèäíà") << std::endl;
+    // ÐœÐµÑ‚Ð¾Ð´ Valid (Ð²Ð¸Ñ€Ñ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹)
+    std::cout << "3. ÐœÐµÑ‚Ð¾Ð´ Valid (â„–10) - Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð´Ð°Ñ‚:\n";
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð²Ð²ÐµÐ´ÐµÐ½Ð½Ð¾Ð¹ Ð´Ð°Ñ‚Ñ‹ 1: " << (date1.Valid(d1, (month)m1, y1) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð²Ð²ÐµÐ´ÐµÐ½Ð½Ð¾Ð¹ Ð´Ð°Ñ‚Ñ‹ 2: " << (date2.Valid(d2, (month)m2, y2) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð²Ð²ÐµÐ´ÐµÐ½Ð½Ð¾Ð¹ Ð´Ð°Ñ‚Ñ‹ 3: " << (date3.Valid(d3, (month)m3, y3) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° Ð½ÐµÐ¿Ñ€Ð°Ð²Ð¸Ð»ÑŒÐ½Ð¾Ð¹ Ð´Ð°Ñ‚Ñ‹ (32.01.2000): " << (date1.Valid(32, jan, 2000) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° 29.02.2023 (Ð½ÐµÐ²Ð¸ÑÐ¾ÐºÐ¾ÑÐ½Ñ‹Ð¹): " << (date1.Valid(29, feb, 2023) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
+    std::cout << "   ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° 29.02.2024 (Ð²Ð¸ÑÐ¾ÐºÐ¾ÑÐ½Ñ‹Ð¹): " << (date1.Valid(29, feb, 2024) ? "Ð’Ð°Ð»Ð¸Ð´Ð½Ð°" : "ÐÐµÐ²Ð°Ð»Ð¸Ð´Ð½Ð°") << std::endl;
 
     std::cout << "\n";
 
-    // Äåìîíñòðàöèÿ âèðòóàëüíûõ ôóíêöèé
+    // Ð”ÐµÐ¼Ð¾Ð½ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ Ð²Ð¸Ñ€Ñ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ñ… Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¹
     std::cout << "========================================\n";
-    std::cout << "4. Äåìîíñòðàöèÿ âèðòóàëüíûõ ôóíêöèé\n";
+    std::cout << "4. Ð”ÐµÐ¼Ð¾Ð½ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ Ð²Ð¸Ñ€Ñ‚ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ñ… Ñ„ÑƒÐ½ÐºÑ†Ð¸Ð¹\n";
     std::cout << "========================================\n\n";
 
     DateTime dt1(14, may, 2026, 15, 30);
 
-    std::cout << "Ñîçäàí îáúåêò DateTime: ";
+    std::cout << "Ð¡Ð¾Ð·Ð´Ð°Ð½ Ð¾Ð±ÑŠÐµÐºÑ‚ DateTime: ";
     dt1.Print('-');
     std::cout << std::endl;
-    std::cout << "Âðåìÿ: ";
+    std::cout << "Ð’Ñ€ÐµÐ¼Ñ: ";
     dt1.PrintTime();
     std::cout << std::endl;
 
@@ -160,7 +160,7 @@ int main() {
 
     DATE* ptr;
 
-    std::cout << "4.1. Ïðÿìîé âûçîâ (áåç ïîëèìîðôèçìà):\n";
+    std::cout << "4.1. ÐŸÑ€ÑÐ¼Ð¾Ð¹ Ð²Ñ‹Ð·Ð¾Ð² (Ð±ÐµÐ· Ð¿Ð¾Ð»Ð¸Ð¼Ð¾Ñ€Ñ„Ð¸Ð·Ð¼Ð°):\n";
     std::cout << "   date1.Print('-'): ";
     date1.Print('-');
     std::cout << std::endl;
@@ -171,7 +171,7 @@ int main() {
 
     std::cout << "\n";
 
-    std::cout << "4.2. ×åðåç óêàçàòåëü íà áàçîâûé êëàññ (ïîëèìîðôèçì):\n";
+    std::cout << "4.2. Ð§ÐµÑ€ÐµÐ· ÑƒÐºÐ°Ð·Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ð° Ð±Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÐºÐ»Ð°ÑÑ (Ð¿Ð¾Ð»Ð¸Ð¼Ð¾Ñ€Ñ„Ð¸Ð·Ð¼):\n";
 
     ptr = &date1;
     std::cout << "   ptr -> DATE:      ";
@@ -185,7 +185,7 @@ int main() {
 
     std::cout << "\n";
 
-    std::cout << "4.3. ×åðåç ññûëêó íà áàçîâûé êëàññ (ïîëèìîðôèçì):\n";
+    std::cout << "4.3. Ð§ÐµÑ€ÐµÐ· ÑÑÑ‹Ð»ÐºÑƒ Ð½Ð° Ð±Ð°Ð·Ð¾Ð²Ñ‹Ð¹ ÐºÐ»Ð°ÑÑ (Ð¿Ð¾Ð»Ð¸Ð¼Ð¾Ñ€Ñ„Ð¸Ð·Ð¼):\n";
 
     DATE& ref1 = date1;
     DATE& ref2 = dt1;
@@ -200,8 +200,8 @@ int main() {
 
     std::cout << "\n";
 
-    // dynamic_cast (äîáàâëåíî)
-    std::cout << "5. Ïðîâåðêà dynamic_cast\n";
+    // dynamic_cast (Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾)
+    std::cout << "5. ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ° dynamic_cast\n";
 
     BaseDate* dates[3];
     dates[0] = new DATE(14, may, 2026);
@@ -215,11 +215,11 @@ int main() {
         DateTime* dtPtr = dynamic_cast<DateTime*>(dates[i]);
 
         if (dtPtr != nullptr) {
-            std::cout << "  ýòî DateTime, âðåìÿ: ";
+            std::cout << "  ÑÑ‚Ð¾ DateTime, Ð²Ñ€ÐµÐ¼Ñ: ";
             dtPtr->PrintTime();
         }
         else {
-            std::cout << "  ýòî DATE, âðåìåíè íåò";
+            std::cout << "  ÑÑ‚Ð¾ DATE, Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ Ð½ÐµÑ‚";
         }
 
         std::cout << std::endl;
@@ -233,7 +233,7 @@ int main() {
     BaseDate* bp = dynamic_cast<BaseDate*>(dp);
 
     if (bp != nullptr) {
-        std::cout << "\nÏðåîáðàçîâàíèå óäàëîñü. ";
+        std::cout << "\nÐŸÑ€ÐµÐ¾Ð±Ñ€Ð°Ð·Ð¾Ð²Ð°Ð½Ð¸Ðµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ. ";
     }
 
     std::cout << "bp: ";
@@ -246,11 +246,11 @@ int main() {
     //BaseDate baseVal = dateA;
 
      
-    // Îñâîáîæäàåì ïàìÿòü
+    // ÐžÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°ÐµÐ¼ Ð¿Ð°Ð¼ÑÑ‚ÑŒ
     for (int i = 0; i < 3; i++) {
         delete dates[i];
     }
 
-    std::cout << "\n=== Êîíåö ===\n";
+    std::cout << "\n=== ÐšÐ¾Ð½ÐµÑ† ===\n";
     return 0;
 }

@@ -1,4 +1,4 @@
-#ifndef LAB7_H
+п»ї#ifndef LAB7_H
 #define LAB7_H
 
 #include <iostream>
@@ -8,7 +8,7 @@
 
 enum month { jan = 1, feb, mar, apr, may, jun, jul, aug, sep, okt, nov, dek };
 
-// Класс для пользовательских манипуляторов
+// РљР»Р°СЃСЃ РґР»СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёС… РјР°РЅРёРїСѓР»СЏС‚РѕСЂРѕРІ
 class Manip {
 public:
     int width;
@@ -21,7 +21,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Manip& m);
 };
 
-// Класс DATE
+// РљР»Р°СЃСЃ DATE
 class DATE {
 private:
     unsigned dd;
@@ -41,7 +41,7 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const DATE& d);
 };
 
-// Класс StreamDemo
+// РљР»Р°СЃСЃ StreamDemo
 class StreamDemo {
 private:
     float f1, f2;
@@ -49,7 +49,7 @@ private:
     char c1, c2;
 
 public:
-    // Геттеры и сеттеры через кортеж
+    // Р“РµС‚С‚РµСЂС‹ Рё СЃРµС‚С‚РµСЂС‹ С‡РµСЂРµР· РєРѕСЂС‚РµР¶
     std::tuple<float, float, int, char, char> getFields() const {
         return std::make_tuple(f1, f2, i, c1, c2);
     }

@@ -1,7 +1,7 @@
-#include "fraction.h"
+п»ї#include "fraction.h"
 #include <iostream>
 
-// НОД — для сокращения
+// РќРћР” вЂ” РґР»СЏ СЃРѕРєСЂР°С‰РµРЅРёСЏ
 static int gcd(int a, int b) {
     a = (a < 0) ? -a : a;
     b = (b < 0) ? -b : b;
@@ -13,7 +13,7 @@ static int gcd(int a, int b) {
     return a;
 }
 
-// Сокращение дроби
+// РЎРѕРєСЂР°С‰РµРЅРёРµ РґСЂРѕР±Рё
 void Fraction::reduce() {
     if (denominator == 0) return;
     int g = gcd(numerator, denominator);
@@ -27,20 +27,20 @@ void Fraction::reduce() {
     }
 }
 
-// Конструктор по умолчанию
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
 Fraction::Fraction() {
     numerator = 0;
     denominator = 1;
 }
 
-// Конструктор с параметрами 
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё 
 Fraction::Fraction(int num, int den) {
     numerator = num;
     denominator = den;
     reduce(); 
 }
 
-// Арифметические операторы
+// РђСЂРёС„РјРµС‚РёС‡РµСЃРєРёРµ РѕРїРµСЂР°С‚РѕСЂС‹
 Fraction Fraction::operator+(const Fraction& o) const {
     return Fraction(numerator * o.denominator + o.numerator * denominator,
         denominator * o.denominator);
@@ -61,7 +61,7 @@ Fraction Fraction::operator/(const Fraction& o) const {
         denominator * o.numerator);
 }
 
-// Инкремент и декремент
+// РРЅРєСЂРµРјРµРЅС‚ Рё РґРµРєСЂРµРјРµРЅС‚
 Fraction& Fraction::operator++() {
     numerator += denominator;
     reduce();
@@ -88,20 +88,20 @@ Fraction Fraction::operator--(int) {
     return temp;
 }
 
-// Вывод
+// Р’С‹РІРѕРґ
 std::ostream& operator<<(std::ostream& os, const Fraction& f) {
     os << f.numerator << "/" << f.denominator;
     return os;
 }
 
-// Перегрузка new 
+// РџРµСЂРµРіСЂСѓР·РєР° new 
 void* Fraction::operator new(size_t size) {
-    std::cout << "[new] Выделяем " << size << " байт для Fraction\n";
+    std::cout << "[new] Р’С‹РґРµР»СЏРµРј " << size << " Р±Р°Р№С‚ РґР»СЏ Fraction\n";
     return malloc(size);
 }
 
-// Перегрузка delete 
+// РџРµСЂРµРіСЂСѓР·РєР° delete 
 void Fraction::operator delete(void* p) {
-    std::cout << "[delete] Освобождаем память Fraction\n";
+    std::cout << "[delete] РћСЃРІРѕР±РѕР¶РґР°РµРј РїР°РјСЏС‚СЊ Fraction\n";
     free(p);
 }

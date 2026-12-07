@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 #ifndef LAB2_H
 #define LAB2_H
 
@@ -6,7 +6,7 @@
 #include <cstring>
 using namespace std;
 
-// Класс, описывающий насекомое
+// РљР»Р°СЃСЃ, РѕРїРёСЃС‹РІР°СЋС‰РёР№ РЅР°СЃРµРєРѕРјРѕРµ
 class Insect {
 private:
     char name[50];     
@@ -20,7 +20,7 @@ public:
     Insect(const Insect& other);
     ~Insect();
 
-    // Инициализируем конструктор дла calloc
+    // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РґР»Р° calloc
     void Init(const char* n, int l, bool w, const char* c);
 
     const char* GetName()  const { return name; }

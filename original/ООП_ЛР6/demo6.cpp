@@ -1,4 +1,4 @@
-#include "template_lab.h"
+п»ї#include "template_lab.h"
 #include <iostream>
 #include <clocale>
 #include <string>
@@ -7,18 +7,18 @@
 #include <limits>
 #include <cctype>  
 
-// Целое ли число? 
+// Р¦РµР»РѕРµ Р»Рё С‡РёСЃР»Рѕ? 
 bool isInteger(const std::string& s) {
     if (s.empty()) return false;
     size_t start = (s[0] == '-' || s[0] == '+') ? 1 : 0;
     if (start >= s.size()) return false;
     for (size_t i = start; i < s.size(); i++) {
-        if (!isdigit(s[i])) return false; //точка или нет
+        if (!isdigit(s[i])) return false; //С‚РѕС‡РєР° РёР»Рё РЅРµС‚
     }
     return true;
 }
 
-// Вещественное ли число?
+// Р’РµС‰РµСЃС‚РІРµРЅРЅРѕРµ Р»Рё С‡РёСЃР»Рѕ?
 bool isDouble(const std::string& s) {
     if (s.empty()) return false;
 
@@ -31,13 +31,13 @@ bool isDouble(const std::string& s) {
             dots++;
         }
         else if (!isdigit(s[i])) {
-            return false; // если не цифра и не точка, то ошибка
+            return false; // РµСЃР»Рё РЅРµ С†РёС„СЂР° Рё РЅРµ С‚РѕС‡РєР°, С‚Рѕ РѕС€РёР±РєР°
         }
     }
     return dots <= 1;
 }
 
-// Очистка буфера ввода
+// РћС‡РёСЃС‚РєР° Р±СѓС„РµСЂР° РІРІРѕРґР°
 void clearInput() {
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -46,25 +46,25 @@ void clearInput() {
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    std::cout << "=== Лабораторная работа 6 (Вариант 7) ===\n\n";
+    std::cout << "=== Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 6 (Р’Р°СЂРёР°РЅС‚ 7) ===\n\n";
 
-    // Целые числа
-    std::cout << "1. Работа с целыми числами (int):\n";
+    // Р¦РµР»С‹Рµ С‡РёСЃР»Р°
+    std::cout << "1. Р Р°Р±РѕС‚Р° СЃ С†РµР»С‹РјРё С‡РёСЃР»Р°РјРё (int):\n";
 
     int n1 = 0;
     std::string input;
     while (true) {
-        std::cout << "Введите количество элементов: ";
+        std::cout << "Р’РІРµРґРёС‚Рµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ: ";
         std::cin >> input;
         if (isInteger(input) && std::stoi(input) > 0) {
             n1 = std::stoi(input);
             break;
         }
-        std::cout << "Ошибка! Введите целое число больше 0.\n";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ Р±РѕР»СЊС€Рµ 0.\n";
     }
 
     int* intArr = new int[n1];
-    std::cout << "Введите " << n1 << " целых чисел через пробел: ";
+    std::cout << "Р’РІРµРґРёС‚Рµ " << n1 << " С†РµР»С‹С… С‡РёСЃРµР» С‡РµСЂРµР· РїСЂРѕР±РµР»: ";
     for (int i = 0; i < n1; i++) {
         while (true) {
             std::cin >> input;
@@ -72,24 +72,24 @@ int main() {
                 intArr[i] = std::stoi(input);
                 break;
             }
-            std::cout << "Ошибка! '" << input << "' не является целым числом. Введите снова: ";
+            std::cout << "РћС€РёР±РєР°! '" << input << "' РЅРµ СЏРІР»СЏРµС‚СЃСЏ С†РµР»С‹Рј С‡РёСЃР»РѕРј. Р’РІРµРґРёС‚Рµ СЃРЅРѕРІР°: ";
         }
     }
 
     int targetInt;
-    std::cout << "Введите заданное целое число для поиска: ";
+    std::cout << "Р’РІРµРґРёС‚Рµ Р·Р°РґР°РЅРЅРѕРµ С†РµР»РѕРµ С‡РёСЃР»Рѕ РґР»СЏ РїРѕРёСЃРєР°: ";
     while (true) {
         std::cin >> input;
         if (isInteger(input)) {
             targetInt = std::stoi(input);
             break;
         }
-        std::cout << "Ошибка! Введите целое число: ";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ: ";
     }
 
-    ArrayProcessor<int> intProc(intArr, n1); //создание объекта шаблонного класса
+    ArrayProcessor<int> intProc(intArr, n1); //СЃРѕР·РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° С€Р°Р±Р»РѕРЅРЅРѕРіРѕ РєР»Р°СЃСЃР°
 
-    std::cout << "Массив: ";
+    std::cout << "РњР°СЃСЃРёРІ: ";
     intProc.print();
 
     intProc.printAllMostDifferent(targetInt);
@@ -98,22 +98,22 @@ int main() {
     delete[] intArr;
 
 
-    // Вещественные числа
-    std::cout << "2. Работа с вещественными числами (double):\n";
+    // Р’РµС‰РµСЃС‚РІРµРЅРЅС‹Рµ С‡РёСЃР»Р°
+    std::cout << "2. Р Р°Р±РѕС‚Р° СЃ РІРµС‰РµСЃС‚РІРµРЅРЅС‹РјРё С‡РёСЃР»Р°РјРё (double):\n";
 
     int n2 = 0;
     while (true) {
-        std::cout << "Введите количество элементов: ";
+        std::cout << "Р’РІРµРґРёС‚Рµ РєРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ: ";
         std::cin >> input;
         if (isInteger(input) && std::stoi(input) > 0) {
             n2 = std::stoi(input);
             break;
         }
-        std::cout << "Ошибка! Введите целое число больше 0.\n";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ Р±РѕР»СЊС€Рµ 0.\n";
     }
 
     double* doubleArr = new double[n2];
-    std::cout << "Введите " << n2 << " вещественных чисел через пробел (например, 1.5 2.3): ";
+    std::cout << "Р’РІРµРґРёС‚Рµ " << n2 << " РІРµС‰РµСЃС‚РІРµРЅРЅС‹С… С‡РёСЃРµР» С‡РµСЂРµР· РїСЂРѕР±РµР» (РЅР°РїСЂРёРјРµСЂ, 1.5 2.3): ";
     for (int i = 0; i < n2; i++) {
         while (true) {
             std::cin >> input;
@@ -130,16 +130,16 @@ int main() {
                 doubleArr[i] = val;
                 break;
             }
-            std::cout << "Ошибка! '" << input << "' не является вещественным числом. Введите снова: ";
+            std::cout << "РћС€РёР±РєР°! '" << input << "' РЅРµ СЏРІР»СЏРµС‚СЃСЏ РІРµС‰РµСЃС‚РІРµРЅРЅС‹Рј С‡РёСЃР»РѕРј. Р’РІРµРґРёС‚Рµ СЃРЅРѕРІР°: ";
         }
     }
 
     double targetDouble;
-    std::cout << "Введите заданное вещественное число для поиска: ";
+    std::cout << "Р’РІРµРґРёС‚Рµ Р·Р°РґР°РЅРЅРѕРµ РІРµС‰РµСЃС‚РІРµРЅРЅРѕРµ С‡РёСЃР»Рѕ РґР»СЏ РїРѕРёСЃРєР°: ";
     while (true) {
         std::cin >> input;
 
-        // Заменяем запятую на точку
+        // Р—Р°РјРµРЅСЏРµРј Р·Р°РїСЏС‚СѓСЋ РЅР° С‚РѕС‡РєСѓ
         for (size_t j = 0; j < input.size(); j++) {
             if (input[j] == ',') input[j] = '.';
         }
@@ -150,12 +150,12 @@ int main() {
             iss >> targetDouble;
             break;
         }
-        std::cout << "Ошибка! Введите вещественное число: ";
+        std::cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РІРµС‰РµСЃС‚РІРµРЅРЅРѕРµ С‡РёСЃР»Рѕ: ";
     }
 
-    ArrayProcessor<double> doubleProc(doubleArr, n2); //создание объекта шаблонного класса
+    ArrayProcessor<double> doubleProc(doubleArr, n2); //СЃРѕР·РґР°РЅРёРµ РѕР±СЉРµРєС‚Р° С€Р°Р±Р»РѕРЅРЅРѕРіРѕ РєР»Р°СЃСЃР°
 
-    std::cout << "Массив: "; //вызов обычного метода print()
+    std::cout << "РњР°СЃСЃРёРІ: "; //РІС‹Р·РѕРІ РѕР±С‹С‡РЅРѕРіРѕ РјРµС‚РѕРґР° print()
     doubleProc.print();
 
     doubleProc.printAllMostDifferent(targetDouble);
@@ -163,6 +163,6 @@ int main() {
 
     delete[] doubleArr;
 
-    std::cout << "=== Конец ===\n";
+    std::cout << "=== РљРѕРЅРµС† ===\n";
     return 0;
 }

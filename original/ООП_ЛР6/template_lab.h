@@ -1,16 +1,16 @@
-#ifndef TEMPLATE_LAB_H
+п»ї#ifndef TEMPLATE_LAB_H
 #define TEMPLATE_LAB_H
 
 #include <iostream>
 #include <type_traits> 
-#include <cstdio>      // для printf
+#include <cstdio>      // РґР»СЏ printf
 
-// Вариативный шаблон 
+// Р’Р°СЂРёР°С‚РёРІРЅС‹Р№ С€Р°Р±Р»РѕРЅ 
 inline void myPrint() {
     std::cout << std::endl;
 }
 
-// Выводит первый аргумент и рекурсивно вызывает себя для остальных
+// Р’С‹РІРѕРґРёС‚ РїРµСЂРІС‹Р№ Р°СЂРіСѓРјРµРЅС‚ Рё СЂРµРєСѓСЂСЃРёРІРЅРѕ РІС‹Р·С‹РІР°РµС‚ СЃРµР±СЏ РґР»СЏ РѕСЃС‚Р°Р»СЊРЅС‹С…
 template <typename T, typename... Args>
 void myPrint(T first, Args... rest) {
     std::cout << first;
@@ -18,7 +18,7 @@ void myPrint(T first, Args... rest) {
 }
 
 
-// Шаблон класса для работы с массивом
+// РЁР°Р±Р»РѕРЅ РєР»Р°СЃСЃР° РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РјР°СЃСЃРёРІРѕРј
 template <class T>
 class ArrayProcessor {
 private:
@@ -26,7 +26,7 @@ private:
     int size;
 
 public:
-    // Конструктор и деструктор
+    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ Рё РґРµСЃС‚СЂСѓРєС‚РѕСЂ
     ArrayProcessor(T* arr, int n) {
         size = n;
         data = new T[size];
@@ -39,7 +39,7 @@ public:
         delete[] data;
     }
 
-    // Находит максимальную разницу
+    // РќР°С…РѕРґРёС‚ РјР°РєСЃРёРјР°Р»СЊРЅСѓСЋ СЂР°Р·РЅРёС†Сѓ
     double getMaxDiff(T target) {
         if (size == 0) return 0;
         double maxDiff = 0;
@@ -50,27 +50,27 @@ public:
         return maxDiff;
     }
 
-    // Поиск индекса нужного элемента
+    // РџРѕРёСЃРє РёРЅРґРµРєСЃР° РЅСѓР¶РЅРѕРіРѕ СЌР»РµРјРµРЅС‚Р°
     void printAllMostDifferent(T target) {
         if (size == 0) return;
         double maxDiff = getMaxDiff(target);
 
-        // Используем printf для вывода текста
-        //printf("Наиболее отличаются элементы с индексами: ");
-        myPrint("Наиболее отличаются элементы с индексами: ");  //для вариативного шаблона
+        // РСЃРїРѕР»СЊР·СѓРµРј printf РґР»СЏ РІС‹РІРѕРґР° С‚РµРєСЃС‚Р°
+        //printf("РќР°РёР±РѕР»РµРµ РѕС‚Р»РёС‡Р°СЋС‚СЃСЏ СЌР»РµРјРµРЅС‚С‹ СЃ РёРЅРґРµРєСЃР°РјРё: ");
+        myPrint("РќР°РёР±РѕР»РµРµ РѕС‚Р»РёС‡Р°СЋС‚СЃСЏ СЌР»РµРјРµРЅС‚С‹ СЃ РёРЅРґРµРєСЃР°РјРё: ");  //РґР»СЏ РІР°СЂРёР°С‚РёРІРЅРѕРіРѕ С€Р°Р±Р»РѕРЅР°
 
         bool first = true;
         for (int i = 0; i < size; i++) {
             double diff = (data[i] > target) ? (data[i] - target) : (target - data[i]);
-            if (diff == maxDiff) { //выводим все
+            if (diff == maxDiff) { //РІС‹РІРѕРґРёРј РІСЃРµ
                 if (!first) printf(", ");
 
-                // Выводим индекс и значение через printf
+                // Р’С‹РІРѕРґРёРј РёРЅРґРµРєСЃ Рё Р·РЅР°С‡РµРЅРёРµ С‡РµСЂРµР· printf
                 if (std::is_floating_point<T>::value) {
-                    printf("%d (значение = %g)", i, (double)data[i]);
+                    printf("%d (Р·РЅР°С‡РµРЅРёРµ = %g)", i, (double)data[i]);
                 }
                 else {
-                    printf("%d (значение = %d)", i, (int)data[i]);
+                    printf("%d (Р·РЅР°С‡РµРЅРёРµ = %d)", i, (int)data[i]);
                 }
 
                 first = false;
@@ -79,7 +79,7 @@ public:
         printf("\n"); 
     }
 
-    /* Вывод массива (можно тоже переделать на printf, но оставим std::cout)
+    /* Р’С‹РІРѕРґ РјР°СЃСЃРёРІР° (РјРѕР¶РЅРѕ С‚РѕР¶Рµ РїРµСЂРµРґРµР»Р°С‚СЊ РЅР° printf, РЅРѕ РѕСЃС‚Р°РІРёРј std::cout)
     void print() {
         for (int i = 0; i < size; i++) {
             std::cout << data[i];
@@ -92,7 +92,7 @@ public:
     }
 };*/
 
-//Вывод массива (переделан на printf)
+//Р’С‹РІРѕРґ РјР°СЃСЃРёРІР° (РїРµСЂРµРґРµР»Р°РЅ РЅР° printf)
     void print() {
         for (int i = 0; i < size; i++) {
             if (std::is_floating_point<T>::value) {

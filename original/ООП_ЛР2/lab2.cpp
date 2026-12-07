@@ -1,10 +1,10 @@
-#include "lab2.h"
+п»ї#include "lab2.h"
 
 Insect::Insect() {
-    strcpy_s(name, sizeof(name), "Безымянное");
+    strcpy_s(name, sizeof(name), "Р‘РµР·С‹РјСЏРЅРЅРѕРµ");
     legs = 0;
     wings = false;
-    strcpy_s(color, sizeof(color), "неизвестный");
+    strcpy_s(color, sizeof(color), "РЅРµРёР·РІРµСЃС‚РЅС‹Р№");
 }
 
 Insect::Insect(const char* n, int l, bool w, const char* c) {
@@ -21,9 +21,9 @@ Insect::Insect(const Insect& other) {
     strcpy_s(color, sizeof(color), other.color);
 }
 
-Insect::~Insect() {} //деструктор
+Insect::~Insect() {} //РґРµСЃС‚СЂСѓРєС‚РѕСЂ
 
-// Конструктор, используем после calloc
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ, РёСЃРїРѕР»СЊР·СѓРµРј РїРѕСЃР»Рµ calloc
 void Insect::Init(const char* n, int l, bool w, const char* c) {
     strncpy_s(name, sizeof(name), n, 49);
     legs = l;
@@ -40,9 +40,9 @@ void Insect::SetColor(const char* c) {
 }
 
 void Insect::Print() const {
-    cout << "Насекомое: " << name
-        << " | Кол-во ног: " << legs
-        << " | Крылья: " << (wings ? "есть" : "нет")
-        << " | Цвет: " << color
+    cout << "РќР°СЃРµРєРѕРјРѕРµ: " << name
+        << " | РљРѕР»-РІРѕ РЅРѕРі: " << legs
+        << " | РљСЂС‹Р»СЊСЏ: " << (wings ? "РµСЃС‚СЊ" : "РЅРµС‚")
+        << " | Р¦РІРµС‚: " << color
         << endl;
 }

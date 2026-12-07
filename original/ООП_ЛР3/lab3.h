@@ -1,11 +1,11 @@
-#ifndef LAB3_H
+Ôªø#ifndef LAB3_H
 #define LAB3_H
 
 #include <iostream>
 #include <cstring>
 using namespace std;
 
-//  Î‡ÒÒ 1: Insect (À–2)
+// –ö–ª–∞—Å—Å 1: Insect (–õ–†2)
 class Insect {
 private:
     char name[50];
@@ -32,7 +32,7 @@ public:
     void Print() const;
 };
 
-//  Î‡ÒÒ 2: ArrayMerger (À–3)
+// –ö–ª–∞—Å—Å 2: ArrayMerger (–õ–†3)
 class ArrayMerger {
 private:
     int* A;       

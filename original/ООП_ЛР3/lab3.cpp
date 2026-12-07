@@ -1,17 +1,17 @@
-#define _CRT_SECURE_NO_WARNINGS
+п»ї#define _CRT_SECURE_NO_WARNINGS
 #include "lab3.h"
 
 
-// === Реализация класса Insect ===
-// Конструктор по умолчанию
+// === Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР° Insect ===
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
 Insect::Insect() {
-    strcpy(name, "Безымянное");
+    strcpy(name, "Р‘РµР·С‹РјСЏРЅРЅРѕРµ");
     legs = 0;
     wings = false;
-    strcpy(color, "неизвестный");
+    strcpy(color, "РЅРµРёР·РІРµСЃС‚РЅС‹Р№");
 }
 
-// Конструктор с параметрами
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
 Insect::Insect(const char* n, int l, bool w, const char* c) {
     strncpy(name, n, 49);  name[49] = '\0';
     legs = l;
@@ -19,7 +19,7 @@ Insect::Insect(const char* n, int l, bool w, const char* c) {
     strncpy(color, c, 29); color[29] = '\0';
 }
 
-// Конструктор копирования
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
 Insect::Insect(const Insect& other) {
     strcpy(name, other.name);
     legs = other.legs;
@@ -38,15 +38,15 @@ void Insect::SetColor(const char* c) {
 }
 
 void Insect::Print() const {
-    cout << "Насекомое: " << name
-        << " | Кол-во ног: " << legs
-        << " | Крылья: " << (wings ? "есть" : "нет")
-        << " | Цвет: " << color
+    cout << "РќР°СЃРµРєРѕРјРѕРµ: " << name
+        << " | РљРѕР»-РІРѕ РЅРѕРі: " << legs
+        << " | РљСЂС‹Р»СЊСЏ: " << (wings ? "РµСЃС‚СЊ" : "РЅРµС‚")
+        << " | Р¦РІРµС‚: " << color
         << endl;
 }
 
-// === Реализация класса ArrayMerger ===
-// Конструктор
+// === Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР° ArrayMerger ===
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
 ArrayMerger::ArrayMerger(int sizeA, int sizeB) {
     n = sizeA;
     m = sizeB;
@@ -57,7 +57,7 @@ ArrayMerger::ArrayMerger(int sizeA, int sizeB) {
     result = new int[total];   
 }
 
-// Деструктор
+// Р”РµСЃС‚СЂСѓРєС‚РѕСЂ
 ArrayMerger::~ArrayMerger() {
     delete[] A;
     delete[] B;
@@ -65,7 +65,7 @@ ArrayMerger::~ArrayMerger() {
 }
 
 void ArrayMerger::InputA() {
-    cout << "Введите " << n << " элементов массива A:\n";
+    cout << "Р’РІРµРґРёС‚Рµ " << n << " СЌР»РµРјРµРЅС‚РѕРІ РјР°СЃСЃРёРІР° A:\n";
     for (int i = 0; i < n; i++) {
         cout << "A[" << i << "] = ";
         cin >> A[i];
@@ -73,19 +73,19 @@ void ArrayMerger::InputA() {
 }
 
 void ArrayMerger::InputB() {
-    cout << "Введите " << m << " элементов массива B:\n";
+    cout << "Р’РІРµРґРёС‚Рµ " << m << " СЌР»РµРјРµРЅС‚РѕРІ РјР°СЃСЃРёРІР° B:\n";
     for (int i = 0; i < m; i++) {
         cout << "B[" << i << "] = ";
         cin >> B[i];
     }
 }
 
-// Сортировка массива A по возрастанию
+// РЎРѕСЂС‚РёСЂРѕРІРєР° РјР°СЃСЃРёРІР° A РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ
 void ArrayMerger::SortAscendingA() {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - 1 - i; j++) {
             if (A[j] > A[j + 1]) {
-                // меняем местами
+                // РјРµРЅСЏРµРј РјРµСЃС‚Р°РјРё
                 int temp = A[j];
                 A[j] = A[j + 1];
                 A[j + 1] = temp;
@@ -94,7 +94,7 @@ void ArrayMerger::SortAscendingA() {
     }
 }
 
-// Сортировка массива B по возрастанию
+// РЎРѕСЂС‚РёСЂРѕРІРєР° РјР°СЃСЃРёРІР° B РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ
 void ArrayMerger::SortAscendingB() {
     for (int i = 0; i < m - 1; i++) {
         for (int j = 0; j < m - 1 - i; j++) {
@@ -107,7 +107,7 @@ void ArrayMerger::SortAscendingB() {
     }
 }
 
-// Слияние двух отсортированных по возрастанию массивов
+// РЎР»РёСЏРЅРёРµ РґРІСѓС… РѕС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹С… РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ РјР°СЃСЃРёРІРѕРІ
 void ArrayMerger::Merge() {
     int i = n - 1;  
     int j = m - 1; 
@@ -139,21 +139,21 @@ void ArrayMerger::Merge() {
 }
 
 void ArrayMerger::PrintA() const {
-    cout << "Массив A: ";
+    cout << "РњР°СЃСЃРёРІ A: ";
     for (int i = 0; i < n; i++)
         cout << A[i] << " ";
     cout << endl;
 }
 
 void ArrayMerger::PrintB() const {
-    cout << "Массив B: ";
+    cout << "РњР°СЃСЃРёРІ B: ";
     for (int i = 0; i < m; i++)
         cout << B[i] << " ";
     cout << endl;
 }
 
 void ArrayMerger::PrintResult() const {
-    cout << "Результат (по убыванию): ";
+    cout << "Р РµР·СѓР»СЊС‚Р°С‚ (РїРѕ СѓР±С‹РІР°РЅРёСЋ): ";
     for (int i = 0; i < total; i++)
         cout << result[i] << " ";
     cout << endl;

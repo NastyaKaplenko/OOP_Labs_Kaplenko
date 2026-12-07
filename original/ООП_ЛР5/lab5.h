@@ -1,4 +1,4 @@
-#ifndef LAB5_H
+п»ї#ifndef LAB5_H
 #define LAB5_H
 
 #include <iostream>
@@ -20,20 +20,20 @@ public:
     void Print(char smb);             
     unsigned Valid(unsigned dd, month mm, unsigned yy);  
 
-    // Перегрузка
+    // РџРµСЂРµРіСЂСѓР·РєР°
     void Print();                    
     void Print(const char* format);   
 
     bool operator==(const DATE& other) const;  
     friend std::ostream& operator<<(std::ostream& os, const DATE& d);
 
-    // Перегрузка new и delete
+    // РџРµСЂРµРіСЂСѓР·РєР° new Рё delete
     void* operator new(size_t size);
     void operator delete(void* p);
 
 };
 
-// Проверка перегрузки функций
+// РџСЂРѕРІРµСЂРєР° РїРµСЂРµРіСЂСѓР·РєРё С„СѓРЅРєС†РёР№
 int func(int a, int b);
 int func(int a);
 int func(float a, float b);

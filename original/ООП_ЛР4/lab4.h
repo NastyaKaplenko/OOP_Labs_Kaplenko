@@ -1,11 +1,11 @@
-#ifndef LAB4_H
+п»ї#ifndef LAB4_H
 #define LAB4_H
 
 #include <iostream>
 
 enum month { jan = 1, feb, mar, apr, may, jun, jul, aug, sep, okt, nov, dek };
 
-// Абстрактный базовый класс
+// РђР±СЃС‚СЂР°РєС‚РЅС‹Р№ Р±Р°Р·РѕРІС‹Р№ РєР»Р°СЃСЃ
 class BaseDate {
 public:
     virtual void Print(char smb) = 0;
@@ -14,7 +14,7 @@ public:
     virtual ~BaseDate() {}
 };
 
-// Класс DATE 
+// РљР»Р°СЃСЃ DATE 
 class DATE : public BaseDate {
 private:
     unsigned dd;
@@ -26,17 +26,17 @@ public:
     DATE(unsigned dd, month mm, unsigned yy);
     DATE(const DATE& other);
 
-    // Реализуем чисто виртуальные функции из BaseDate
+    // Р РµР°Р»РёР·СѓРµРј С‡РёСЃС‚Рѕ РІРёСЂС‚СѓР°Р»СЊРЅС‹Рµ С„СѓРЅРєС†РёРё РёР· BaseDate
     void Print(char smb) override;
     unsigned Valid(unsigned dd, month mm, unsigned yy) override;
 
-    // Собственный виртуальный метод
+    // РЎРѕР±СЃС‚РІРµРЅРЅС‹Р№ РІРёСЂС‚СѓР°Р»СЊРЅС‹Р№ РјРµС‚РѕРґ
     virtual DATE Sub(DATE what);
 
     virtual ~DATE() {}
 };
 
-// Класс DateTime 
+// РљР»Р°СЃСЃ DateTime 
 class DateTime : public DATE {
 private:
     unsigned hours;

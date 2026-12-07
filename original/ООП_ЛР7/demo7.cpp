@@ -1,54 +1,54 @@
-#include "lab7.h"
+п»ї#include "lab7.h"
 #include <iostream>
 #include <clocale>
 #include <fstream>
 
-// Функция для лабораторной 1
+// Р¤СѓРЅРєС†РёСЏ РґР»СЏ Р»Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ 1
 void workWithDate() {
-    std::cout << "\n=== Лабораторная работа 1 (Вариант 7) ===\n\n";
+    std::cout << "\n=== Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 1 (Р’Р°СЂРёР°РЅС‚ 7) ===\n\n";
 
-    std::cout << "0. Конструктор копирования:\n";
+    std::cout << "0. РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ:\n";
     DATE original(14, may, 2026);
     DATE copy(original);
 
-    std::cout << "   Оригинал: ";
+    std::cout << "   РћСЂРёРіРёРЅР°Р»: ";
     original.Print('-');
     std::cout << std::endl;
 
-    std::cout << "   Копия: ";
+    std::cout << "   РљРѕРїРёСЏ: ";
     copy.Print('-');
     std::cout << std::endl;
 
     std::cout << "\n";
 
-    std::cout << "Введите три даты в формате: ДД ММ ГГГГ\n";
-    std::cout << "(месяц: 1-январь, 2-февраль, ..., 12-декабрь)\n\n";
+    std::cout << "Р’РІРµРґРёС‚Рµ С‚СЂРё РґР°С‚С‹ РІ С„РѕСЂРјР°С‚Рµ: Р”Р” РњРњ Р“Р“Р“Р“\n";
+    std::cout << "(РјРµСЃСЏС†: 1-СЏРЅРІР°СЂСЊ, 2-С„РµРІСЂР°Р»СЊ, ..., 12-РґРµРєР°Р±СЂСЊ)\n\n";
 
     DATE date1, date2, date3;
-    std::cout << "Дата 1: "; std::cin >> date1; // Использует operator>>
-    std::cout << "Дата 2: "; std::cin >> date2;
-    std::cout << "Дата 3: "; std::cin >> date3;
+    std::cout << "Р”Р°С‚Р° 1: "; std::cin >> date1; // РСЃРїРѕР»СЊР·СѓРµС‚ operator>>
+    std::cout << "Р”Р°С‚Р° 2: "; std::cin >> date2;
+    std::cout << "Р”Р°С‚Р° 3: "; std::cin >> date3;
 
-    std::cout << "\nВведенные даты:\n";
-    std::cout << "   Дата 1: " << date1 << std::endl; // Использует operator<<
-    std::cout << "   Дата 2: " << date2 << std::endl;
-    std::cout << "   Дата 3: " << date3 << std::endl;
+    std::cout << "\nР’РІРµРґРµРЅРЅС‹Рµ РґР°С‚С‹:\n";
+    std::cout << "   Р”Р°С‚Р° 1: " << date1 << std::endl; // РСЃРїРѕР»СЊР·СѓРµС‚ operator<<
+    std::cout << "   Р”Р°С‚Р° 2: " << date2 << std::endl;
+    std::cout << "   Р”Р°С‚Р° 3: " << date3 << std::endl;
 
-    std::cout << "\n1. Метод Print (3) - вывод с разными разделителями:\n";
-    std::cout << "   Дата 1 с разделителем '-': "; date1.Print('-'); std::cout << std::endl;
-    std::cout << "   Дата 2 с разделителем '/': "; date2.Print('/'); std::cout << std::endl;
-    std::cout << "   Дата 3 с разделителем '.': "; date3.Print('.'); std::cout << std::endl;
+    std::cout << "\n1. РњРµС‚РѕРґ Print (3) - РІС‹РІРѕРґ СЃ СЂР°Р·РЅС‹РјРё СЂР°Р·РґРµР»РёС‚РµР»СЏРјРё:\n";
+    std::cout << "   Р”Р°С‚Р° 1 СЃ СЂР°Р·РґРµР»РёС‚РµР»РµРј '-': "; date1.Print('-'); std::cout << std::endl;
+    std::cout << "   Р”Р°С‚Р° 2 СЃ СЂР°Р·РґРµР»РёС‚РµР»РµРј '/': "; date2.Print('/'); std::cout << std::endl;
+    std::cout << "   Р”Р°С‚Р° 3 СЃ СЂР°Р·РґРµР»РёС‚РµР»РµРј '.': "; date3.Print('.'); std::cout << std::endl;
 
-    std::cout << "\n2. Метод Sub (8) - вычитание дат:\n";
+    std::cout << "\n2. РњРµС‚РѕРґ Sub (8) - РІС‹С‡РёС‚Р°РЅРёРµ РґР°С‚:\n";
     DATE diff = date1.Sub(date3);
-    std::cout << "\n   Результат (Дата 1 - Дата 3): ";
+    std::cout << "\n   Р РµР·СѓР»СЊС‚Р°С‚ (Р”Р°С‚Р° 1 - Р”Р°С‚Р° 3): ";
     diff.Print('-');
     std::cout << std::endl;
 
-    std::cout << "\n3. Метод Valid (10) - проверка дат:\n";
-    std::cout << "   Проверка 32.01.2000: " << (date1.Valid(32, jan, 2000) ? "Валидна" : "Невалидна") << std::endl;
-    std::cout << "   Проверка 29.02.2023: " << (date1.Valid(29, feb, 2023) ? "Валидна" : "Невалидна") << std::endl;
-    std::cout << "   Проверка 29.02.2024: " << (date1.Valid(29, feb, 2024) ? "Валидна" : "Невалидна") << std::endl;
+    std::cout << "\n3. РњРµС‚РѕРґ Valid (10) - РїСЂРѕРІРµСЂРєР° РґР°С‚:\n";
+    std::cout << "   РџСЂРѕРІРµСЂРєР° 32.01.2000: " << (date1.Valid(32, jan, 2000) ? "Р’Р°Р»РёРґРЅР°" : "РќРµРІР°Р»РёРґРЅР°") << std::endl;
+    std::cout << "   РџСЂРѕРІРµСЂРєР° 29.02.2023: " << (date1.Valid(29, feb, 2023) ? "Р’Р°Р»РёРґРЅР°" : "РќРµРІР°Р»РёРґРЅР°") << std::endl;
+    std::cout << "   РџСЂРѕРІРµСЂРєР° 29.02.2024: " << (date1.Valid(29, feb, 2024) ? "Р’Р°Р»РёРґРЅР°" : "РќРµРІР°Р»РёРґРЅР°") << std::endl;
 }
 
 int main() {
@@ -56,42 +56,42 @@ int main() {
 
     int choice;
     do {
-        std::cout << "\n=== Выберите задание ===\n";
-        std::cout << "1. Лабораторная 1 (работа с датами)\n";
-        std::cout << "2. Лабораторная 7 (форматирование потоков)\n";
-        std::cout << "0. Выход\n";
-        std::cout << "Выбор: ";
+        std::cout << "\n=== Р’С‹Р±РµСЂРёС‚Рµ Р·Р°РґР°РЅРёРµ ===\n";
+        std::cout << "1. Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ 1 (СЂР°Р±РѕС‚Р° СЃ РґР°С‚Р°РјРё)\n";
+        std::cout << "2. Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ 7 (С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёРµ РїРѕС‚РѕРєРѕРІ)\n";
+        std::cout << "0. Р’С‹С…РѕРґ\n";
+        std::cout << "Р’С‹Р±РѕСЂ: ";
         std::cin >> choice;
 
         if (choice == 1) {
             workWithDate();
         }
         else if (choice == 2) {
-            std::cout << "\n=== Лабораторная работа 7 (Вариант 7) ===\n\n";
+            std::cout << "\n=== Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 7 (Р’Р°СЂРёР°РЅС‚ 7) ===\n\n";
             StreamDemo obj;
-            std::cout << "Введите данные в порядке: f1 (float), i (int), c1 (char), f2 (float), c2 (char):\n";
-            std::cout << "Пример: 3.14 42 A 2.71 B\n";
-            std::cout << "Ваш ввод: ";
+            std::cout << "Р’РІРµРґРёС‚Рµ РґР°РЅРЅС‹Рµ РІ РїРѕСЂСЏРґРєРµ: f1 (float), i (int), c1 (char), f2 (float), c2 (char):\n";
+            std::cout << "РџСЂРёРјРµСЂ: 3.14 42 A 2.71 B\n";
+            std::cout << "Р’Р°С€ РІРІРѕРґ: ";
             std::cin >> obj;
 
-            std::cout << "\nВывод на экран (порядок: i f1 c2 f2 c1, система H):\n";
+            std::cout << "\nР’С‹РІРѕРґ РЅР° СЌРєСЂР°РЅ (РїРѕСЂСЏРґРѕРє: i f1 c2 f2 c1, СЃРёСЃС‚РµРјР° H):\n";
             std::cout << obj << std::endl;
 
             std::ofstream outFile("result.txt");
             if (outFile.is_open()) {
                 outFile << obj;
                 outFile.close();
-                std::cout << "\nРезультат также записан в файл result.txt\n";
+                std::cout << "\nР РµР·СѓР»СЊС‚Р°С‚ С‚Р°РєР¶Рµ Р·Р°РїРёСЃР°РЅ РІ С„Р°Р№Р» result.txt\n";
             }
             else {
-                std::cout << "Ошибка открытия файла!\n";
+                std::cout << "РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р°!\n";
             }
         }
         else if (choice == 0) {
-            std::cout << "Выход...\n";
+            std::cout << "Р’С‹С…РѕРґ...\n";
         }
         else {
-            std::cout << "Неверный выбор!\n";
+            std::cout << "РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ!\n";
         }
     } while (choice != 0);
 

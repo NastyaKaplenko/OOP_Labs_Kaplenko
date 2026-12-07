@@ -1,28 +1,28 @@
-#include "lab5.h"
+п»ї#include "lab5.h"
 #include <iostream>
 #include <cstdlib>
 #include <cstddef>
 
-// Конструктор 1
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ 1
 DATE::DATE(unsigned d, month m, unsigned y) {
     dd = d;
     mm = m;
     yy = y;
 }
 
-// Конструктор 12
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ 12
 DATE::DATE() {
     dd = 1;
     mm = jan;
     yy = 1;
 }
 
-// Метод Print 3
+// РњРµС‚РѕРґ Print 3
 void DATE::Print(char smb) {
     std::cout << dd << smb << mm << smb << yy;
 }
 
-// Метод Valid 10
+// РњРµС‚РѕРґ Valid 10
 unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     if (m < jan || m > dek) return 0;
     if (d < 1 || d > 31) return 0;
@@ -40,39 +40,39 @@ unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     return 1;
 }
 
-// Перегрузка Print без параметров (разделитель — точка)
+// РџРµСЂРµРіСЂСѓР·РєР° Print Р±РµР· РїР°СЂР°РјРµС‚СЂРѕРІ (СЂР°Р·РґРµР»РёС‚РµР»СЊ вЂ” С‚РѕС‡РєР°)
 void DATE::Print() {
     std::cout << dd << "." << mm << "." << yy;
 }
 
-// Перегрузка Print со строкой-разделителем
+// РџРµСЂРµРіСЂСѓР·РєР° Print СЃРѕ СЃС‚СЂРѕРєРѕР№-СЂР°Р·РґРµР»РёС‚РµР»РµРј
 void DATE::Print(const char* format) {
     std::cout << dd << format << mm << format << yy;
 }
 
-// Перегрузка оператора ==
+// РџРµСЂРµРіСЂСѓР·РєР° РѕРїРµСЂР°С‚РѕСЂР° ==
 bool DATE::operator==(const DATE& other) const {
     return (dd == other.dd && mm == other.mm && yy == other.yy);
 }
 
-// Перегрузка оператора <<
+// РџРµСЂРµРіСЂСѓР·РєР° РѕРїРµСЂР°С‚РѕСЂР° <<
 std::ostream& operator<<(std::ostream& os, const DATE& d) {
     os << d.dd << "-" << d.mm << "-" << d.yy;
     return os;
 }
 
 void* DATE::operator new(size_t size) {
-    std::cout << "Выделяем " << size << " байт для DATE\n";
+    std::cout << "Р’С‹РґРµР»СЏРµРј " << size << " Р±Р°Р№С‚ РґР»СЏ DATE\n";
     void* p = malloc(size);
     return p;
 }
 
 void DATE::operator delete(void* p) {
-    std::cout << "Освобождаем память DATE\n";
+    std::cout << "РћСЃРІРѕР±РѕР¶РґР°РµРј РїР°РјСЏС‚СЊ DATE\n";
     free(p);
 }
 
-//Проверка перегрузки функций
+//РџСЂРѕРІРµСЂРєР° РїРµСЂРµРіСЂСѓР·РєРё С„СѓРЅРєС†РёР№
 int func(int a, int b) {
     std::cout << "func(int, int) = ";
     return a + b;

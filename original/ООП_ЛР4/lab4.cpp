@@ -1,33 +1,33 @@
-#include "lab4.h"
+п»ї#include "lab4.h"
 #include <iostream>
 
-// Конструктор без параметров
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ Р±РµР· РїР°СЂР°РјРµС‚СЂРѕРІ
 DATE::DATE() {
     dd = 1;
     mm = jan;
     yy = 2000;
 }
 
-// Конструктор с параметрами
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
 DATE::DATE(unsigned d, month m, unsigned y) {
     dd = d;
     mm = m;
     yy = y;
 }
 
-// Конструктор копирования
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
 DATE::DATE(const DATE& other) {
     this->dd = other.dd;
     this->mm = other.mm;
     this->yy = other.yy;
 }
 
-// Реализация чисто виртуальной функции Print из BaseDate
+// Р РµР°Р»РёР·Р°С†РёСЏ С‡РёСЃС‚Рѕ РІРёСЂС‚СѓР°Р»СЊРЅРѕР№ С„СѓРЅРєС†РёРё Print РёР· BaseDate
 void DATE::Print(char smb) {
     std::cout << dd << smb << mm << smb << yy;
 }
 
-// Реализация  Valid из BaseDate
+// Р РµР°Р»РёР·Р°С†РёСЏ  Valid РёР· BaseDate
 unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     if (m < jan || m > dek) return 0;
     if (d < 1 || d > 31) return 0;
@@ -45,7 +45,7 @@ unsigned DATE::Valid(unsigned d, month m, unsigned y) {
     return 1;
 }
 
-// Метод Sub: вычитание дат
+// РњРµС‚РѕРґ Sub: РІС‹С‡РёС‚Р°РЅРёРµ РґР°С‚
 DATE DATE::Sub(DATE what) {
     DATE result(0, jan, 0);
 
@@ -53,8 +53,8 @@ DATE DATE::Sub(DATE what) {
         (this->yy == what.yy && this->mm < what.mm) ||
         (this->yy == what.yy && this->mm == what.mm && this->dd < what.dd)) {
 
-        std::cout << "Внимание: дата 1 меньше даты 3!\n";
-        std::cout << "Вычитаем в обратном порядке: ";
+        std::cout << "Р’РЅРёРјР°РЅРёРµ: РґР°С‚Р° 1 РјРµРЅСЊС€Рµ РґР°С‚С‹ 3!\n";
+        std::cout << "Р’С‹С‡РёС‚Р°РµРј РІ РѕР±СЂР°С‚РЅРѕРј РїРѕСЂСЏРґРєРµ: ";
 
         result.dd = what.dd - this->dd;
         result.mm = (month)(what.mm - this->mm);
@@ -71,20 +71,20 @@ DATE DATE::Sub(DATE what) {
     return result;
 }
 
-// Конструктор DateTime: сначала вызывается конструктор DATE
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ DateTime: СЃРЅР°С‡Р°Р»Р° РІС‹Р·С‹РІР°РµС‚СЃСЏ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ DATE
 DateTime::DateTime(unsigned d, month m, unsigned y, unsigned h, unsigned min)
     : DATE(d, m, y) {
     hours = h;
     minutes = min;
 }
 
-// Переопределенный Print: сначала дата, потом время
+// РџРµСЂРµРѕРїСЂРµРґРµР»РµРЅРЅС‹Р№ Print: СЃРЅР°С‡Р°Р»Р° РґР°С‚Р°, РїРѕС‚РѕРј РІСЂРµРјСЏ
 void DateTime::Print(char smb) {
     DATE::Print(smb);
     std::cout << " " << hours << ":" << minutes;
 }
 
-// Метод PrintTime: выводит только время
+// РњРµС‚РѕРґ PrintTime: РІС‹РІРѕРґРёС‚ С‚РѕР»СЊРєРѕ РІСЂРµРјСЏ
 void DateTime::PrintTime() {
     std::cout << hours << ":" << minutes;
 }

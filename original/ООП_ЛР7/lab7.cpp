@@ -1,17 +1,17 @@
-#include "lab7.h"
+п»ї#include "lab7.h"
 #include <iostream>
 #include <iomanip>
 #include <limits>  
-#include <tuple> // для работы с кортежами
+#include <tuple> // РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РєРѕСЂС‚РµР¶Р°РјРё
 
-// Реализация класса Manip для манипуляторов
+// Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР° Manip РґР»СЏ РјР°РЅРёРїСѓР»СЏС‚РѕСЂРѕРІ
 std::ostream& operator<<(std::ostream& os, const Manip& m) {
     if (m.useHex) os << std::hex; else os << std::dec;
     os << std::setfill(m.fill) << std::setw(m.width) << std::setprecision(m.precision) << std::fixed;
     return os;
 }
 
-// Конструкторы
+// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂС‹
 DATE::DATE() {
     dd = 1;
     mm = jan;
@@ -30,7 +30,7 @@ DATE::DATE(const DATE& other) {
     this->yy = other.yy;
 }
 
-// Методы
+// РњРµС‚РѕРґС‹
 void DATE::Print(char smb) {
     std::cout << dd << smb << mm << smb << yy;
 }
@@ -59,8 +59,8 @@ DATE DATE::Sub(DATE what) {
         (this->yy == what.yy && this->mm < what.mm) ||
         (this->yy == what.yy && this->mm == what.mm && this->dd < what.dd)) {
 
-        std::cout << "   ВНИМАНИЕ: Дата 1 меньше Дата 3!\n";
-        std::cout << "   Вычитаем в обратном порядке: Дата 3 - Дата 1 = ";
+        std::cout << "   Р’РќРРњРђРќРР•: Р”Р°С‚Р° 1 РјРµРЅСЊС€Рµ Р”Р°С‚Р° 3!\n";
+        std::cout << "   Р’С‹С‡РёС‚Р°РµРј РІ РѕР±СЂР°С‚РЅРѕРј РїРѕСЂСЏРґРєРµ: Р”Р°С‚Р° 3 - Р”Р°С‚Р° 1 = ";
 
         result.dd = what.dd - this->dd;
         result.mm = (month)(what.mm - this->mm);
@@ -77,13 +77,13 @@ DATE DATE::Sub(DATE what) {
     return result;
 }
 
-// Перегрузка ввода >> 
+// РџРµСЂРµРіСЂСѓР·РєР° РІРІРѕРґР° >> 
 std::istream& operator>>(std::istream& is, DATE& d) {
     int d_num, m_num, y_num;
     while (true) {
         is >> d_num >> m_num >> y_num;
         if (is.fail() || !d.Valid(d_num, (month)m_num, y_num)) {
-            std::cout << "Ошибка! Неверная дата. Введите заново (ДД ММ ГГГГ): ";
+            std::cout << "РћС€РёР±РєР°! РќРµРІРµСЂРЅР°СЏ РґР°С‚Р°. Р’РІРµРґРёС‚Рµ Р·Р°РЅРѕРІРѕ (Р”Р” РњРњ Р“Р“Р“Р“): ";
             is.clear();
             is.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
@@ -97,15 +97,15 @@ std::istream& operator>>(std::istream& is, DATE& d) {
     return is;
 }
 
-// Перегрузка вывода <<
+// РџРµСЂРµРіСЂСѓР·РєР° РІС‹РІРѕРґР° <<
 std::ostream& operator<<(std::ostream& os, const DATE& d) {
     os << d.dd << "." << d.mm << "." << d.yy;
     return os;
 }
 
 
-// Реализация класса StreamDemo
-// Перегрузка ввода >> с валидацией
+// Р РµР°Р»РёР·Р°С†РёСЏ РєР»Р°СЃСЃР° StreamDemo
+// РџРµСЂРµРіСЂСѓР·РєР° РІРІРѕРґР° >> СЃ РІР°Р»РёРґР°С†РёРµР№
 std::istream& operator>>(std::istream& is, StreamDemo& obj) {
     float temp_f1, temp_f2;
     int temp_i;
@@ -115,12 +115,12 @@ std::istream& operator>>(std::istream& is, StreamDemo& obj) {
         is >> temp_f1 >> temp_i >> temp_c1 >> temp_f2 >> temp_c2;
 
         if (is.fail()) {
-            std::cout << "Ошибка ввода! Введите данные заново (f1, i, c1, f2, c2): ";
+            std::cout << "РћС€РёР±РєР° РІРІРѕРґР°! Р’РІРµРґРёС‚Рµ РґР°РЅРЅС‹Рµ Р·Р°РЅРѕРІРѕ (f1, i, c1, f2, c2): ";
             is.clear();
             is.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
         else {
-            // Используем сеттер для сохранения данных в объект
+            // РСЃРїРѕР»СЊР·СѓРµРј СЃРµС‚С‚РµСЂ РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ РґР°РЅРЅС‹С… РІ РѕР±СЉРµРєС‚
             obj.setFields(temp_f1, temp_f2, temp_i, temp_c1, temp_c2);
             break;
         }
@@ -128,18 +128,18 @@ std::istream& operator>>(std::istream& is, StreamDemo& obj) {
     return is;
 }
 
-// Перегрузка вывода << с использованием кортежей и класса Manip
+// РџРµСЂРµРіСЂСѓР·РєР° РІС‹РІРѕРґР° << СЃ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµРј РєРѕСЂС‚РµР¶РµР№ Рё РєР»Р°СЃСЃР° Manip
 std::ostream& operator<<(std::ostream& os, const StreamDemo& obj) {
     auto fields = obj.getFields();
 
-    // Извлекаем значения из кортежа по индексам
+    // РР·РІР»РµРєР°РµРј Р·РЅР°С‡РµРЅРёСЏ РёР· РєРѕСЂС‚РµР¶Р° РїРѕ РёРЅРґРµРєСЃР°Рј
     float f1_val = std::get<0>(fields); 
     float f2_val = std::get<1>(fields);
     int i_val = std::get<2>(fields);  
     char c1_val = std::get<3>(fields); 
     char c2_val = std::get<4>(fields);
 
-    // Используем класс Manip для форматирования (hex, ширина, точность, заполнитель)
+    // РСЃРїРѕР»СЊР·СѓРµРј РєР»Р°СЃСЃ Manip РґР»СЏ С„РѕСЂРјР°С‚РёСЂРѕРІР°РЅРёСЏ (hex, С€РёСЂРёРЅР°, С‚РѕС‡РЅРѕСЃС‚СЊ, Р·Р°РїРѕР»РЅРёС‚РµР»СЊ)
     os << Manip(9, 0, '*', true) << i_val << " ";
     os << Manip(1, 2, ' ', false) << f1_val << " ";
     os << c2_val << " ";
