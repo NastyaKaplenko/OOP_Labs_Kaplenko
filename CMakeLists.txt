@@ -5,7 +5,6 @@ if(NOT WIN32 OR NOT MSVC)
     message(FATAL_ERROR "Use Windows and MSVC")
 endif()
 
-# Указываем компилятору, какие файлы нужно собрать в один exe
 add_executable(oop_labs 
     src/main.cpp 
     src/labs.cpp
