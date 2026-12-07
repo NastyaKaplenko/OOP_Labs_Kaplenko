@@ -1,0 +1,17 @@
+# Файлы Visual Studio
+.vs/
+Debug/
+Release/
+x64/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.user
+*.sln
+*.vcxproj
+*.tlog
+
+# Системные файлы
+Thumbs.db
+.DS_Store
